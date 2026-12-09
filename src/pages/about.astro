@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  title={`About ${site.brandName} — Independent Home System Diagnostic Reference`}
+  description={`Learn how ${site.brandName} translates official OEM HVAC, water heater, smart thermostat, and solar manuals into safe, transparent homeowner guides.`}
+>
+  <div class="container" style="max-width:860px;">
+    <div class="spec-panel" style="padding:2rem;">
+      <span class="mono-tag" style="color:var(--amber-ink);">PUBLICATION CHARTER</span>
+      <h1 style="font-size:2rem;margin:0.35rem 0 1rem;">About {site.brandName}</h1>
+      <p>
+        <strong>{site.brandName}</strong> is an independent technical reference publication dedicated to decoding residential HVAC, heat pump, gas water heater, smart thermostat, and rooftop solar error codes into clear, verifiable guidance.
+      </p>
+      <h2>Why We Built This Reference</h2>
+      <p>
+        When a furnace stops heating at midnight or a thermostat displays an unfamiliar alphanumeric fault code, homeowners face two major risks: attempting unsafe repairs on high-voltage or gas-fired equipment, or being pressured into unnecessary $3,000+ equipment replacements by dishonest contractors.
+      </p>
+      <p>
+        Unlike lead-generation websites that sell your phone number to local contractors before answering your question, {site.brandName} gives you the exact manufacturer fault definition, safe homeowner troubleshooting steps, genuine OEM part numbers, and transparent US repair cost benchmarks upfront.
+      </p>
+      <h2>Zero Lead-Gen Bias</h2>
+      <p>
+        We do not sell homeowner leads, we do not accept paid placement from repair franchises, and we never inflate repair cost estimates. Our publication is funded solely through clearly labeled display advertising.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

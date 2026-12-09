@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import site from '../../data/site.json';
+import guides from '../../data/guides.json';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide }
+  }));
+}
+
+const { guide } = Astro.props;
+const baseUrl = site.siteUrl.replace(/\/$/, '');
+const pageUrl = `${baseUrl}/guides/${guide.slug}/`;
+
+const techArticleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": guide.title,
+  "description": guide.summary,
+  "datePublished": guide.lastVerified,
+  "dateModified": guide.lastVerified,
+  "author": {
+    "@type": "Organization",
+    "name": `${site.brandName} Technical Editorial Desk`
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": site.brandName,
+    "url": baseUrl
+  },
+  "mainEntityOfPage": pageUrl,
+  "citation": guide.manualCitation
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": `How to Safely Troubleshoot ${guide.brand} ${guide.code}`,
+  "description": guide.summary,
+  "step": guide.safeChecks.map((item, index) => ({
+    "@type": "HowToStep",
+    "position": index + 1,
+    "name": item.step,
+    "text": item.detail
+  }))
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": guide.faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": f.a
+    }
+  }))
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": `${baseUrl}/` },
+    { "@type": "ListItem", "position": 2, "name": "Fault Directory", "item": `${baseUrl}/guides/` },
+    { "@type": "ListItem", "position": 3, "name": `${guide.brand} ${guide.code}`, "item": pageUrl }
+  ]
+};
+
+const relatedGuides = guides.filter((g) => g.slug !== guide.slug).slice(0, 3);
+---
+
+<BaseLayout
+  title={`${guide.title} — ${site.brandName}`}
+  description={guide.summary}
+  ogType="article"
+  schemas={[techArticleSchema, howToSchema, faqSchema, breadcrumbSchema]}
+>
+  <article class="container" style="max-width: 960px;">
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" class="mono-tag" style="color:var(--ink-muted);margin-bottom:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <a href="/">Home</a> <span>/</span>
+      <a href="/guides/">Fault Directory</a> <span>/</span>
+      <span style="color:var(--ink-primary);">{guide.brand} {guide.code}</span>
+    </nav>
+
+    <!-- Header & OEM Citation -->
+    <header style="margin-bottom: 1.75rem;">
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;margin-bottom:0.75rem;">
+        <span class="badge badge-code">{guide.brand} // {guide.code}</span>
+        <span class={`badge badge-${guide.severity}`}>{guide.severityLabel}</span>
+        <span class="mono-tag" style="color:var(--ink-muted);">VERIFIED: {guide.lastVerified}</span>
+      </div>
+
+      <h1 style="font-size: clamp(1.65rem, 3.2vw, 2.35rem); line-height: 1.18; margin: 0 0 0.85rem; letter-spacing: -0.02em;">
+        {guide.title}
+      </h1>
+
+      <div style="background:var(--bg-subtle);border-left:4px solid var(--ink-primary);padding:0.75rem 1rem;font-size:0.86rem;color:var(--ink-secondary);">
+        <strong class="mono-tag" style="color:var(--ink-primary);">PRIMARY OEM SOURCE CITED:</strong> {guide.manualCitation}
+        {guide.alsoAppliesTo.length > 0 && (
+          <div style="margin-top:0.25rem;">
+            <strong>Also applies to sister/compatible models:</strong> {guide.alsoAppliesTo.join(', ')}
+          </div>
+        )}
+      </div>
+    </header>
+
+    <!-- 30-Second Triage Card -->
+    <section class="spec-panel" style="margin-bottom: 2rem;" aria-label="30-Second Triage Summary">
+      <div class="panel-header">
+        <span class="mono-tag">30-SECOND DIAGNOSTIC TRIAGE SHEET</span>
+        <span class="mono-tag">SIGNAL: {guide.ledPattern}</span>
+      </div>
+      <div style="padding:1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;">
+        <div style="border:1px solid var(--border-grid);padding:0.9rem;border-radius:var(--radius-sm);background:var(--bg-paper);">
+          <div class="mono-tag" style="color:var(--emerald-ink);margin-bottom:0.3rem;">1. OCCUPANT SAFETY STATUS</div>
+          <p style="font-size:0.9rem;margin:0;">{guide.safeToStay}</p>
+        </div>
+
+        <div style="border:1px solid var(--border-grid);padding:0.9rem;border-radius:var(--radius-sm);background:var(--bg-paper);">
+          <div class="mono-tag" style="color:var(--amber-ink);margin-bottom:0.3rem;">2. HOMEOWNER DIY FEASIBILITY</div>
+          <p style="font-size:0.9rem;margin:0;">{guide.diyFeasibility}</p>
+        </div>
+
+        <div style="border:1px solid var(--border-grid);padding:0.9rem;border-radius:var(--radius-sm);background:var(--bg-paper);">
+          <div class="mono-tag" style="color:var(--ink-primary);margin-bottom:0.3rem;">3. FAIR US COST BENCHMARK</div>
+          <p style="font-size:0.9rem;margin:0;">
+            <strong>DIY Part Only:</strong> {guide.diyPartCost}<br />
+            <strong>Licensed Tech Total:</strong> {guide.proRepairCost}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plain-English Technical Summary -->
+    <section style="margin-bottom: 2rem;">
+      <h2 style="font-size:1.45rem;margin:0 0 0.65rem;">What {guide.brand} {guide.code} Actually Means</h2>
+      <p style="font-size:1.03rem;color:var(--ink-secondary);margin:0 0 1.15rem;">
+        {guide.summary}
+      </p>
+
+      <h3 style="font-size:1.1rem;margin:0 0 0.6rem;">Confirmed Field Symptoms</h3>
+      <ul style="margin:0;padding-left:1.3rem;display:grid;gap:0.45rem;color:var(--ink-secondary);">
+        {guide.symptoms.map((sym) => (
+          <li>{sym}</li>
+        ))}
+      </ul>
+    </section>
+
+    <AdSlot slotKey="inArticleMid" />
+
+    <!-- Track A: Safe Homeowner Checks -->
+    <section class="spec-panel" style="margin-bottom: 2rem; border-color: var(--emerald-accent);">
+      <div class="panel-header" style="background: var(--emerald-bg); border-bottom-color: var(--emerald-accent);">
+        <span class="mono-tag" style="color: var(--emerald-ink);">TRACK A // SAFE HOMEOWNER CHECKS (ZERO SPECIAL TOOLS REQUIRED)</span>
+        <span class="badge badge-low">SAFE DIY</span>
+      </div>
+      <div style="padding:1.35rem;display:grid;gap:1.15rem;">
+        {guide.safeChecks.map((item, idx) => (
+          <div style="display:flex;gap:0.95rem;align-items:flex-start;">
+            <span style="font-family:var(--font-mono);font-weight:700;background:var(--emerald-accent);color:#FFF;padding:0.25rem 0.6rem;border-radius:4px;font-size:0.85rem;">
+              0{idx + 1}
+            </span>
+            <div>
+              <h3 style="font-size:1.05rem;margin:0 0 0.3rem;">{item.step}</h3>
+              <p style="font-size:0.94rem;color:var(--ink-secondary);margin:0;">{item.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Track B: Licensed Technician Territory -->
+    <section class="spec-panel" style="margin-bottom: 2rem; border-color: var(--crimson-accent);">
+      <div class="panel-header" style="background: var(--crimson-bg); border-bottom-color: var(--crimson-accent);">
+        <span class="mono-tag" style="color: var(--crimson-ink);">TRACK B // LICENSED TECHNICIAN DIAGNOSTICS (STOP — DO NOT ATTEMPT DIY)</span>
+        <span class="badge badge-high">PRO ONLY</span>
+      </div>
+      <div style="padding:1.35rem;">
+        <p style="font-size:0.92rem;color:var(--crimson-ink);font-weight:600;margin:0 0 1rem;">
+          If the safe checks above do not clear {guide.code}, stop here. Below are the exact instrument tests a qualified technician should perform—use this checklist to verify your technician is diagnosing the root cause properly:
+        </p>
+        <div style="display:grid;gap:1rem;">
+          {guide.proDiagnostics.map((diag) => (
+            <div style="background:var(--bg-paper);border:1px solid var(--border-grid);padding:0.95rem;border-radius:4px;">
+              <h3 style="font-size:1rem;margin:0 0 0.3rem;">{diag.test}</h3>
+              <p style="font-size:0.92rem;color:var(--ink-secondary);margin:0;">{diag.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- OEM Replacement Part Numbers & Anti-Scam Cost Table -->
+    <section style="margin-bottom: 2rem;">
+      <h2 style="font-size:1.45rem;margin:0 0 0.65rem;">Verified OEM Part Numbers & US Repair Cost Table</h2>
+      <div class="spec-table-wrap" style="margin-bottom:1rem;">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Component Name</th>
+              <th>OEM Part Number</th>
+              <th>Part Retail</th>
+              <th>Pro Total (Parts + Labor)</th>
+              <th>Engineering Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {guide.oemParts.map((part) => (
+              <tr>
+                <td><strong>{part.partName}</strong></td>
+                <td><code>{part.partNumber}</code></td>
+                <td style="white-space:nowrap;">{part.partCost}</td>
+                <td style="white-space:nowrap;"><strong>{part.proInstalledCost}</strong></td>
+                <td style="font-size:0.86rem;color:var(--ink-secondary);">{part.notes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Anti-Overcharge Alert -->
+      <div style="background:var(--amber-bg);border:1.5px solid var(--amber-accent);border-radius:var(--radius-md);padding:1rem 1.2rem;">
+        <div class="mono-tag" style="color:var(--amber-ink);margin-bottom:0.3rem;">HOMEOWNER PRICE-PROTECTION ADVISORY</div>
+        <p style="font-size:0.94rem;color:var(--ink-primary);margin:0;">
+          {guide.scamWarning}
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size:1.45rem;margin:0 0 0.85rem;">Frequently Asked Technical Questions</h2>
+      <div style="display:grid;gap:0.9rem;">
+        {guide.faqs.map((faq) => (
+          <div class="spec-panel" style="padding:1.1rem 1.25rem;">
+            <h3 style="font-size:1.05rem;margin:0 0 0.4rem;">{faq.q}</h3>
+            <p style="font-size:0.94rem;color:var(--ink-secondary);margin:0;">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Related Manuals -->
+    <section style="border-top:2px solid var(--ink-primary);padding-top:1.75rem;">
+      <h2 style="font-size:1.25rem;margin:0 0 1rem;">Additional Verified Fault Manuals</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;">
+        {relatedGuides.map((rel) => (
+          <a href={`/guides/${rel.slug}/`} class="spec-panel" style="padding:1rem;display:block;">
+            <div class="mono-tag" style="color:var(--amber-ink);margin-bottom:0.3rem;">{rel.brand} // {rel.code}</div>
+            <div style="font-weight:700;font-size:0.98rem;">{rel.title}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

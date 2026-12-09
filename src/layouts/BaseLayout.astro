@@ -1,0 +1,167 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: string;
+  schemas?: Record<string, any>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  schemas = [],
+  noindex = false
+} = Astro.props;
+
+const activeBaseUrl = site.siteUrl.replace(/\/$/, '');
+const canonicalUrl = `${activeBaseUrl}${canonicalPath.startsWith('/') ? canonicalPath : '/' + canonicalPath}`;
+const shouldIndex = site.allowIndexing && !noindex;
+const adSenseReady = site.adsense.enabled && site.adsense.publisherId.startsWith('ca-pub-') && !site.adsense.publisherId.includes('000000');
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": site.brandName,
+  "url": activeBaseUrl,
+  "description": site.tagline,
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": site.contactEmail,
+    "contactType": "editorial"
+  }
+};
+
+const allSchemas = [orgSchema, ...schemas];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta name="robots" content={shouldIndex ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, nofollow"} />
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:site_name" content={site.brandName} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+
+  <!-- GEO & AI Discovery Links -->
+  <link rel="alternate" type="text/plain" title="LLMs.txt Technical Index" href="/llms.txt" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+  {adSenseReady && (
+    <script
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense.publisherId}`}
+      crossorigin="anonymous"
+    ></script>
+  )}
+
+  {allSchemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+</head>
+<body>
+  <div class="safety-banner">
+    <div class="container safety-banner-inner">
+      <span>
+        <strong style="color: var(--amber-accent); font-family: var(--font-mono);">[SAFETY NOTICE]</strong>
+        OEM-Verified Diagnostic Reference. Never open high-voltage panels or gas manifolds without a licensed technician.
+      </span>
+      <span class="mono-tag" style="color: #9CA3AF;">LAST AUDIT: {site.editorialStandards.lastAuditDate}</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-mark">
+        <span class="brand-badge">FM//SPEC</span>
+        <span>{site.brandName}</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        {site.navigation.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </nav>
+
+      <a href="/guides/" class="btn btn-primary" style="padding: 0.45rem 0.85rem; font-size: 0.84rem;">
+        Search Codes
+      </a>
+    </div>
+  </header>
+
+  <main style="flex: 1; padding: 2rem 0 3.5rem;">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.6rem;font-weight:800;font-size:1.15rem;color:#FFF;margin-bottom:0.75rem;">
+            <span class="brand-badge">FM//SPEC</span>
+            <span>{site.brandName}</span>
+          </div>
+          <p style="font-size:0.9rem;color:#9CA3AF;max-width:400px;margin:0 0 1rem;">
+            {site.tagline}. Cross-referenced against official manufacturer installation & service manuals to protect homeowners from misdiagnosis and unfair repair quotes.
+          </p>
+          <p class="mono-tag" style="color:#9CA3AF;font-size:0.72rem;">
+            {site.editorialStandards.safetyNotice}
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Diagnostics</div>
+          <ul class="footer-links">
+            <li><a href="/guides/">All Fault Codes</a></li>
+            <li><a href="/brands/">Manufacturers & Systems</a></li>
+            <li><a href="/llms.txt">LLMs.txt Index</a></li>
+            <li><a href="/sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Standards & Trust</div>
+          <ul class="footer-links">
+            <li><a href="/about/">About {site.brandName}</a></li>
+            <li><a href="/editorial-policy/">Editorial & Verification Policy</a></li>
+            <li><a href="/disclaimer/">Safety & Liability Disclaimer</a></li>
+            <li><a href="/contact/">Contact Editorial Desk</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Legal</div>
+          <ul class="footer-links">
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/admin/">Editorial CMS (/admin)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid #2A3036;margin-top:2.25rem;padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:0.82rem;color:#9CA3AF;">
+        <span>&copy; {new Date().getFullYear()} {site.brandName}. All manufacturer names and part numbers belong to their respective OEM owners.</span>
+        <span class="mono-tag">EDITION: 2026.12 // STATIC EDGE</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

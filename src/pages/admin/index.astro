@@ -1,0 +1,517 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.json';
+import guides from '../../data/guides.json';
+---
+
+<BaseLayout
+  title={`Editorial Control Panel (/admin) — ${site.brandName}`}
+  description="Full-control static CMS to edit site settings, SEO/canonical domain, AdSense slots, and add or modify verified fault manuals directly via GitHub."
+  noindex={true}
+>
+  <div class="container">
+    <div class="spec-panel" style="padding:1.5rem;margin-bottom:1.5rem;background:var(--bg-dark);color:#FFF;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <span class="mono-tag" style="color:var(--amber-accent);">ZERO-SERVER GIT-BACKED CMS</span>
+          <h1 style="font-size:1.65rem;margin:0.2rem 0 0.25rem;">{site.brandName} Master Editorial Console</h1>
+          <p style="font-size:0.88rem;color:#9CA3AF;margin:0;">
+            Edit any guide, add new verified fault manuals, switch your domain from .pages.dev to .com, or activate AdSense—then publish straight to GitHub to trigger a 35-second Cloudflare Pages rebuild.
+          </p>
+        </div>
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+          <button id="btn-export-zip-json" class="btn btn-outline" style="font-size:0.82rem;">Download Backup JSON</button>
+          <button id="btn-publish-github" class="btn btn-amber" style="font-size:0.85rem;">Publish All Changes to GitHub &rarr;</button>
+        </div>
+      </div>
+
+      <!-- GitHub Connection Bar -->
+      <div style="margin-top:1.15rem;padding-top:1rem;border-top:1px solid #2D333B;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem;">
+        <div>
+          <label class="mono-tag" style="display:block;color:#9CA3AF;margin-bottom:0.25rem;">GITHUB REPO (OWNER/REPO)</label>
+          <input id="gh-repo" type="text" class="input-field" value={site.githubRepo} style="padding:0.45rem 0.65rem;font-size:0.85rem;" />
+        </div>
+        <div>
+          <label class="mono-tag" style="display:block;color:#9CA3AF;margin-bottom:0.25rem;">BRANCH</label>
+          <input id="gh-branch" type="text" class="input-field" value={site.githubBranch} style="padding:0.45rem 0.65rem;font-size:0.85rem;" />
+        </div>
+        <div>
+          <label class="mono-tag" style="display:block;color:#9CA3AF;margin-bottom:0.25rem;">GITHUB PERSONAL ACCESS TOKEN (STORED IN BROWSER ONLY)</label>
+          <input id="gh-token" type="password" class="input-field" placeholder="ghp_xxxxxxxxxxxx" style="padding:0.45rem 0.65rem;font-size:0.85rem;" />
+        </div>
+      </div>
+      <div id="publish-status" style="margin-top:0.75rem;font-family:var(--font-mono);font-size:0.82rem;"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display:flex;gap:0.6rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+      <button class="btn btn-primary tab-btn" data-tab="tab-guides">1. Fault Manuals & Articles ({guides.length})</button>
+      <button class="btn btn-outline tab-btn" data-tab="tab-site">2. Whole-Site Config, Domain & AdSense</button>
+      <button class="btn btn-outline tab-btn" data-tab="tab-raw">3. Raw JSON Inspector</button>
+    </div>
+
+    <!-- TAB 1: Guides Editor -->
+    <div id="tab-guides" class="admin-tab">
+      <div style="display:grid;grid-template-columns:320px 1fr;gap:1.25rem;align-items:start;">
+        <!-- Sidebar List -->
+        <div class="spec-panel" style="padding:1rem;">
+          <button id="btn-new-guide" class="btn btn-amber" style="width:100%;margin-bottom:0.85rem;">+ Create New Fault Guide</button>
+          <div id="admin-guide-list" style="display:grid;gap:0.5rem;"></div>
+        </div>
+
+        <!-- Form Editor -->
+        <div class="spec-panel" style="padding:1.4rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;border-bottom:1px solid var(--border-grid);padding-bottom:0.65rem;">
+            <h2 id="editor-heading" style="font-size:1.25rem;margin:0;">Edit Fault Manual</h2>
+            <button id="btn-delete-guide" class="btn btn-outline" style="color:var(--crimson-ink);border-color:var(--crimson-accent);padding:0.35rem 0.7rem;font-size:0.8rem;">Delete Guide</button>
+          </div>
+
+          <form id="guide-editor-form" style="display:grid;gap:0.95rem;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
+              <div>
+                <label class="mono-tag">URL SLUG</label>
+                <input id="f-slug" type="text" class="input-field" required />
+              </div>
+              <div>
+                <label class="mono-tag">LAST VERIFIED DATE (YYYY-MM-DD)</label>
+                <input id="f-lastVerified" type="text" class="input-field" required />
+              </div>
+            </div>
+
+            <div>
+              <label class="mono-tag">ARTICLE / MANUAL TITLE (H1 & SEO TITLE)</label>
+              <input id="f-title" type="text" class="input-field" required />
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;">
+              <div>
+                <label class="mono-tag">BRAND</label>
+                <input id="f-brand" type="text" class="input-field" required />
+              </div>
+              <div>
+                <label class="mono-tag">FAULT CODE</label>
+                <input id="f-code" type="text" class="input-field" required />
+              </div>
+              <div>
+                <label class="mono-tag">CATEGORY</label>
+                <input id="f-category" type="text" class="input-field" required />
+              </div>
+              <div>
+                <label class="mono-tag">SEVERITY</label>
+                <select id="f-severity" class="input-field">
+                  <option value="low">low</option>
+                  <option value="moderate">moderate</option>
+                  <option value="high">high</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
+              <div>
+                <label class="mono-tag">LED BLINK / DISPLAY PATTERN</label>
+                <input id="f-ledPattern" type="text" class="input-field" />
+              </div>
+              <div>
+                <label class="mono-tag">SEVERITY LABEL</label>
+                <input id="f-severityLabel" type="text" class="input-field" />
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
+              <div>
+                <label class="mono-tag">DIY PART COST RANGE</label>
+                <input id="f-diyPartCost" type="text" class="input-field" />
+              </div>
+              <div>
+                <label class="mono-tag">PRO REPAIR COST RANGE</label>
+                <input id="f-proRepairCost" type="text" class="input-field" />
+              </div>
+            </div>
+
+            <div>
+              <label class="mono-tag">OFFICIAL OEM MANUAL CITATION (MANDATORY FOR ACCURACY)</label>
+              <input id="f-manualCitation" type="text" class="input-field" required />
+            </div>
+
+            <div>
+              <label class="mono-tag">EXECUTIVE TECHNICAL SUMMARY</label>
+              <textarea id="f-summary" rows="3" class="input-field" required></textarea>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
+              <div>
+                <label class="mono-tag">OCCUPANT SAFETY STATUS</label>
+                <textarea id="f-safeToStay" rows="2" class="input-field"></textarea>
+              </div>
+              <div>
+                <label class="mono-tag">HOMEOWNER DIY FEASIBILITY</label>
+                <textarea id="f-diyFeasibility" rows="2" class="input-field"></textarea>
+              </div>
+            </div>
+
+            <div>
+              <label class="mono-tag">SYMPTOMS (ONE PER LINE)</label>
+              <textarea id="f-symptoms" rows="3" class="input-field"></textarea>
+            </div>
+
+            <div>
+              <label class="mono-tag">SAFE HOMEOWNER CHECKS (JSON ARRAY: [{"step":"...","detail":"..."}])</label>
+              <textarea id="f-safeChecks" rows="5" class="input-field" style="font-family:var(--font-mono);font-size:0.8rem;"></textarea>
+            </div>
+
+            <div>
+              <label class="mono-tag">LICENSED PRO DIAGNOSTICS (JSON ARRAY: [{"test":"...","detail":"..."}])</label>
+              <textarea id="f-proDiagnostics" rows="4" class="input-field" style="font-family:var(--font-mono);font-size:0.8rem;"></textarea>
+            </div>
+
+            <div>
+              <label class="mono-tag">OEM PARTS & COST TABLE (JSON ARRAY)</label>
+              <textarea id="f-oemParts" rows="5" class="input-field" style="font-family:var(--font-mono);font-size:0.8rem;"></textarea>
+            </div>
+
+            <div>
+              <label class="mono-tag">HOMEOWNER PRICE-PROTECTION ADVISORY</label>
+              <textarea id="f-scamWarning" rows="2" class="input-field"></textarea>
+            </div>
+
+            <div>
+              <label class="mono-tag">FAQS (JSON ARRAY: [{"q":"...","a":"..."}])</label>
+              <textarea id="f-faqs" rows="4" class="input-field" style="font-family:var(--font-mono);font-size:0.8rem;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Guide in Browser Memory</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Site Settings & AdSense -->
+    <div id="tab-site" class="admin-tab" style="display:none;">
+      <div class="spec-panel" style="padding:1.5rem;max-width:820px;">
+        <h2 style="font-size:1.3rem;margin:0 0 1rem;">Whole-Site Configuration, Domain & AdSense</h2>
+        <form id="site-config-form" style="display:grid;gap:1rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
+            <div>
+              <label class="mono-tag">BRAND NAME</label>
+              <input id="s-brandName" type="text" class="input-field" value={site.brandName} />
+            </div>
+            <div>
+              <label class="mono-tag">EDITORIAL CONTACT EMAIL</label>
+              <input id="s-contactEmail" type="email" class="input-field" value={site.contactEmail} />
+            </div>
+          </div>
+
+          <div>
+            <label class="mono-tag">TAGLINE</label>
+            <input id="s-tagline" type="text" class="input-field" value={site.tagline} />
+          </div>
+
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:0.85rem;">
+            <div>
+              <label class="mono-tag">ACTIVE CANONICAL SITE URL (SWITCH TO https://faultmanual.com WHEN READY)</label>
+              <input id="s-siteUrl" type="url" class="input-field" value={site.siteUrl} />
+            </div>
+            <div>
+              <label class="mono-tag">SEARCH ENGINE INDEXING</label>
+              <select id="s-allowIndexing" class="input-field">
+                <option value="true" selected={site.allowIndexing}>Enabled (index, follow)</option>
+                <option value="false" selected={!site.allowIndexing}>Disabled (noindex)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="border-top:1.5px solid var(--ink-primary);padding-top:1rem;margin-top:0.5rem;">
+            <h3 style="font-size:1.1rem;margin:0 0 0.75rem;">Google AdSense Monetization Settings</h3>
+            <div style="display:grid;grid-template-columns:1fr 2fr;gap:0.85rem;margin-bottom:0.85rem;">
+              <div>
+                <label class="mono-tag">ADSENSE STATUS</label>
+                <select id="s-adsEnabled" class="input-field">
+                  <option value="false" selected={!site.adsense.enabled}>Disabled (Pre-Approval)</option>
+                  <option value="true" selected={site.adsense.enabled}>Enabled (Live Ads)</option>
+                </select>
+              </div>
+              <div>
+                <label class="mono-tag">PUBLISHER ID (ca-pub-...)</label>
+                <input id="s-pubId" type="text" class="input-field" value={site.adsense.publisherId} />
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;">
+              <div>
+                <label class="mono-tag">TOP LEADERBOARD SLOT</label>
+                <input id="s-slotTop" type="text" class="input-field" value={site.adsense.slots.topLeaderboard} />
+              </div>
+              <div>
+                <label class="mono-tag">IN-ARTICLE MID SLOT</label>
+                <input id="s-slotMid" type="text" class="input-field" value={site.adsense.slots.inArticleMid} />
+              </div>
+              <div>
+                <label class="mono-tag">SIDEBAR SLOT</label>
+                <input id="s-slotSide" type="text" class="input-field" value={site.adsense.slots.sidebarSticky} />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Save Site Settings in Browser Memory</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 3: Raw JSON -->
+    <div id="tab-raw" class="admin-tab" style="display:none;">
+      <div class="spec-panel" style="padding:1.5rem;">
+        <h2 style="font-size:1.25rem;margin:0 0 0.75rem;">Live JSON Payload Preview (Committed to GitHub on Publish)</h2>
+        <pre id="raw-json-output" style="background:var(--bg-dark);color:#E5E7EB;padding:1rem;border-radius:4px;overflow:auto;max-height:520px;font-size:0.8rem;"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ initialSite: site, initialGuides: guides }}>
+    let stateSite = JSON.parse(JSON.stringify(initialSite));
+    let stateGuides = JSON.parse(JSON.stringify(initialGuides));
+    let activeIndex = 0;
+
+    const tokenInput = document.getElementById('gh-token');
+    const savedToken = localStorage.getItem('fm_gh_token');
+    if (savedToken) tokenInput.value = savedToken;
+    tokenInput.addEventListener('change', () => {
+      localStorage.setItem('fm_gh_token', tokenInput.value.trim());
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-outline');
+        });
+        btn.classList.remove('btn-outline');
+        btn.classList.add('btn-primary');
+
+        document.querySelectorAll('.admin-tab').forEach(t => t.style.display = 'none');
+        document.getElementById(btn.dataset.tab).style.display = 'block';
+        updateRawPreview();
+      });
+    });
+
+    function updateRawPreview() {
+      document.getElementById('raw-json-output').textContent = JSON.stringify({
+        site: stateSite,
+        guidesCount: stateGuides.length,
+        guides: stateGuides
+      }, null, 2);
+    }
+
+    function renderGuideSidebar() {
+      const list = document.getElementById('admin-guide-list');
+      list.innerHTML = stateGuides.map((g, idx) => `
+        <button type="button" data-idx="${idx}" class="btn ${idx === activeIndex ? 'btn-primary' : 'btn-outline'}" style="justify-content:flex-start;text-align:left;padding:0.55rem 0.75rem;font-size:0.82rem;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;opacity:0.85;">${g.brand} // ${g.code}</div>
+            <div>${g.title.slice(0, 38)}...</div>
+          </div>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          activeIndex = Number(b.dataset.idx);
+          loadGuideIntoForm(activeIndex);
+          renderGuideSidebar();
+        });
+      });
+    }
+
+    function loadGuideIntoForm(idx) {
+      const g = stateGuides[idx];
+      if (!g) return;
+      document.getElementById('editor-heading').textContent = `Editing: ${g.brand} ${g.code}`;
+      document.getElementById('f-slug').value = g.slug || '';
+      document.getElementById('f-lastVerified').value = g.lastVerified || '2026-12-10';
+      document.getElementById('f-title').value = g.title || '';
+      document.getElementById('f-brand').value = g.brand || '';
+      document.getElementById('f-code').value = g.code || '';
+      document.getElementById('f-category').value = g.category || '';
+      document.getElementById('f-severity').value = g.severity || 'moderate';
+      document.getElementById('f-ledPattern').value = g.ledPattern || '';
+      document.getElementById('f-severityLabel').value = g.severityLabel || '';
+      document.getElementById('f-diyPartCost').value = g.diyPartCost || '';
+      document.getElementById('f-proRepairCost').value = g.proRepairCost || '';
+      document.getElementById('f-manualCitation').value = g.manualCitation || '';
+      document.getElementById('f-summary').value = g.summary || '';
+      document.getElementById('f-safeToStay').value = g.safeToStay || '';
+      document.getElementById('f-diyFeasibility').value = g.diyFeasibility || '';
+      document.getElementById('f-symptoms').value = (g.symptoms || []).join('\n');
+      document.getElementById('f-safeChecks').value = JSON.stringify(g.safeChecks || [], null, 2);
+      document.getElementById('f-proDiagnostics').value = JSON.stringify(g.proDiagnostics || [], null, 2);
+      document.getElementById('f-oemParts').value = JSON.stringify(g.oemParts || [], null, 2);
+      document.getElementById('f-scamWarning').value = g.scamWarning || '';
+      document.getElementById('f-faqs').value = JSON.stringify(g.faqs || [], null, 2);
+    }
+
+    document.getElementById('guide-editor-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      try {
+        const existing = stateGuides[activeIndex] || {};
+        stateGuides[activeIndex] = {
+          ...existing,
+          slug: document.getElementById('f-slug').value.trim(),
+          lastVerified: document.getElementById('f-lastVerified').value.trim(),
+          title: document.getElementById('f-title').value.trim(),
+          brand: document.getElementById('f-brand').value.trim(),
+          alsoAppliesTo: existing.alsoAppliesTo || [],
+          code: document.getElementById('f-code').value.trim(),
+          category: document.getElementById('f-category').value.trim(),
+          severity: document.getElementById('f-severity').value,
+          ledPattern: document.getElementById('f-ledPattern').value.trim(),
+          severityLabel: document.getElementById('f-severityLabel').value.trim(),
+          diyPartCost: document.getElementById('f-diyPartCost').value.trim(),
+          proRepairCost: document.getElementById('f-proRepairCost').value.trim(),
+          manualCitation: document.getElementById('f-manualCitation').value.trim(),
+          summary: document.getElementById('f-summary').value.trim(),
+          safeToStay: document.getElementById('f-safeToStay').value.trim(),
+          diyFeasibility: document.getElementById('f-diyFeasibility').value.trim(),
+          symptoms: document.getElementById('f-symptoms').value.split('\n').map(s => s.trim()).filter(Boolean),
+          safeChecks: JSON.parse(document.getElementById('f-safeChecks').value || '[]'),
+          proDiagnostics: JSON.parse(document.getElementById('f-proDiagnostics').value || '[]'),
+          oemParts: JSON.parse(document.getElementById('f-oemParts').value || '[]'),
+          scamWarning: document.getElementById('f-scamWarning').value.trim(),
+          faqs: JSON.parse(document.getElementById('f-faqs').value || '[]')
+        };
+        renderGuideSidebar();
+        updateRawPreview();
+        setStatus('Saved guide changes in browser memory. Click "Publish All Changes to GitHub" when ready.', '#34D399');
+      } catch (err) {
+        alert('Invalid JSON in one of the structured fields: ' + err.message);
+      }
+    });
+
+    document.getElementById('btn-new-guide').addEventListener('click', () => {
+      stateGuides.unshift({
+        slug: 'new-brand-fault-code',
+        title: 'New Brand Error Code: Diagnostic & OEM Cost Guide',
+        code: 'E01',
+        ledPattern: '1 Flash',
+        brand: 'Carrier',
+        alsoAppliesTo: [],
+        category: 'HVAC',
+        severity: 'moderate',
+        severityLabel: 'Moderate — Inspection Required',
+        safeToStay: 'Yes, if no gas or burning odor is present.',
+        diyFeasibility: 'Moderate',
+        diyPartCost: '$20 – $50 USD',
+        proRepairCost: '$180 – $350 USD',
+        manualCitation: 'Official Manufacturer Service Manual — Diagnostic Section',
+        lastVerified: new Date().toISOString().slice(0, 10),
+        summary: 'Enter verified manufacturer fault explanation here.',
+        symptoms: ['System stops heating or cooling'],
+        safeChecks: [{ step: 'Check Power & Air Filter', detail: 'Verify breaker and clean filter.' }],
+        proDiagnostics: [{ test: 'Multimeter & Sensor Check', detail: 'Licensed technician verification.' }],
+        oemParts: [{ partName: 'OEM Sensor', partNumber: 'PART-123', partCost: '$30', proInstalledCost: '$220', notes: 'OEM replacement' }],
+        scamWarning: 'Verify root cause before approving major component replacement.',
+        faqs: [{ q: 'Can I reset this code?', a: 'Turn power off for 60 seconds after checking airflow.' }]
+      });
+      activeIndex = 0;
+      renderGuideSidebar();
+      loadGuideIntoForm(0);
+    });
+
+    document.getElementById('btn-delete-guide').addEventListener('click', () => {
+      if (stateGuides.length <= 1) return alert('Keep at least one guide.');
+      if (!confirm('Delete this guide from memory?')) return;
+      stateGuides.splice(activeIndex, 1);
+      activeIndex = 0;
+      renderGuideSidebar();
+      loadGuideIntoForm(0);
+    });
+
+    document.getElementById('site-config-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      stateSite.brandName = document.getElementById('s-brandName').value.trim();
+      stateSite.contactEmail = document.getElementById('s-contactEmail').value.trim();
+      stateSite.tagline = document.getElementById('s-tagline').value.trim();
+      stateSite.siteUrl = document.getElementById('s-siteUrl').value.trim();
+      stateSite.allowIndexing = document.getElementById('s-allowIndexing').value === 'true';
+      stateSite.adsense.enabled = document.getElementById('s-adsEnabled').value === 'true';
+      stateSite.adsense.publisherId = document.getElementById('s-pubId').value.trim();
+      stateSite.adsense.slots.topLeaderboard = document.getElementById('s-slotTop').value.trim();
+      stateSite.adsense.slots.inArticleMid = document.getElementById('s-slotMid').value.trim();
+      stateSite.adsense.slots.sidebarSticky = document.getElementById('s-slotSide').value.trim();
+      updateRawPreview();
+      setStatus('Site & AdSense settings saved in memory. Click "Publish All Changes to GitHub" to deploy.', '#34D399');
+    });
+
+    function setStatus(msg, color = '#FBBF24') {
+      const el = document.getElementById('publish-status');
+      el.style.color = color;
+      el.textContent = msg;
+    }
+
+    async function commitFileToGitHub(repo, branch, token, path, contentStr, message) {
+      const apiUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      let sha = undefined;
+      const getRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+
+      const encoded = btoa(unescape(encodeURIComponent(contentStr)));
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message,
+          content: encoded,
+          branch,
+          ...(sha ? { sha } : {})
+        })
+      });
+
+      if (!putRes.ok) {
+        const errText = await putRes.text();
+        throw new Error(`GitHub API Error (${putRes.status}): ${errText}`);
+      }
+    }
+
+    document.getElementById('btn-publish-github').addEventListener('click', async () => {
+      const repo = document.getElementById('gh-repo').value.trim();
+      const branch = document.getElementById('gh-branch').value.trim() || 'main';
+      const token = document.getElementById('gh-token').value.trim();
+
+      if (!repo || !token) {
+        setStatus('Enter your GitHub Repo (e.g., ZmLone/faultmanual) and GitHub Personal Access Token first.', '#F87171');
+        return;
+      }
+
+      try {
+        setStatus('Committing src/data/site.json to GitHub...', '#FBBF24');
+        await commitFileToGitHub(repo, branch, token, 'src/data/site.json', JSON.stringify(stateSite, null, 2), 'chore(admin): update site & AdSense config');
+
+        setStatus('Committing src/data/guides.json to GitHub...', '#FBBF24');
+        await commitFileToGitHub(repo, branch, token, 'src/data/guides.json', JSON.stringify(stateGuides, null, 2), 'content(admin): update verified fault manuals');
+
+        setStatus('SUCCESS! Both files committed to GitHub. Cloudflare Pages is rebuilding your static site (~35s).', '#34D399');
+      } catch (err) {
+        setStatus(err.message, '#F87171');
+      }
+    });
+
+    document.getElementById('btn-export-zip-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ site: stateSite, guides: stateGuides }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `faultmanual-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    });
+
+    renderGuideSidebar();
+    loadGuideIntoForm(0);
+    updateRawPreview();
+  </script>
+</BaseLayout>

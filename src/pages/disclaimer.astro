@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  title={`Safety & Technical Liability Disclaimer — ${site.brandName}`}
+  description="Important electrical, natural gas, refrigerant, and roof safety disclosures for readers using FaultManual diagnostic guides."
+>
+  <div class="container" style="max-width:860px;">
+    <div class="spec-panel" style="padding:2rem;border-color:var(--crimson-accent);">
+      <span class="mono-tag" style="color:var(--crimson-ink);">MANDATORY SAFETY & LIABILITY DISCLOSURE</span>
+      <h1 style="font-size:2rem;margin:0.35rem 0 1rem;">Safety & Liability Disclaimer</h1>
+      <p>
+        The technical information, fault code tables, and cost benchmarks provided on <strong>{site.brandName}</strong> are published strictly for educational and informational reference purposes.
+      </p>
+      <h2>High-Risk Systems Warning</h2>
+      <p>
+        Residential heating, ventilation, air conditioning (HVAC), water heating, and solar photovoltaic systems operate with lethal 120V/240V/600V electrical currents, combustible natural gas or liquid propane, carbon monoxide exhaust, and high-pressure refrigerants.
+      </p>
+      <ul>
+        <li>Never bypass safety limit switches, flame rollout sensors, pressure switches, or ground-fault interlocks.</li>
+        <li>Never open sealed refrigerant lines or attempt to test high-voltage capacitors without proper licensing and protective gear.</li>
+        <li>If you smell natural gas, propane, or suspect carbon monoxide exposure, leave the building immediately and contact your gas utility or emergency services.</li>
+      </ul>
+      <p>
+        Always consult your specific appliance rating plate and hire a state-licensed, insured technician for repairs beyond basic homeowner maintenance.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

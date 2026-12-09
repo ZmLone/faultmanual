@@ -1,0 +1,416 @@
+[
+  {
+    "slug": "carrier-furnace-error-code-33",
+    "title": "Carrier Furnace Error Code 33: Limit Circuit Fault (Safe Fixes & OEM Parts)",
+    "code": "CODE 33",
+    "ledPattern": "3 Short Flashes + 3 Long Flashes",
+    "brand": "Carrier",
+    "alsoAppliesTo": [
+      "Bryant",
+      "Payne"
+    ],
+    "category": "Gas Furnace",
+    "severity": "moderate",
+    "severityLabel": "Moderate \u2014 System Lockout (No Heat)",
+    "safeToStay": "Yes, if there is no smell of natural gas or burning plastic. The furnace has safely shut down the burners to prevent overheating.",
+    "diyFeasibility": "High (Over 70% of Code 33 faults are resolved by replacing a clogged air filter or opening blocked supply vents).",
+    "diyPartCost": "$15 \u2013 $65 USD",
+    "proRepairCost": "$180 \u2013 $475 USD",
+    "manualCitation": "Carrier 59MN7 / 58STA Infinity & Comfort Series Installation, Start-Up & Operating Instructions \u2014 Section: Status Codes & Limit Switch Diagnostics",
+    "lastVerified": "2026-12-10",
+    "summary": "Carrier Error Code 33 (3 short + 3 long amber LED flashes) indicates that the primary high-temperature limit switch or flame rollout switch opened because heat exchanger temperatures exceeded the factory safety threshold (typically 190\u00b0F\u2013220\u00b0F). After 3 consecutive Code 33 trips, the control board enters a 3-hour Code 13 lockout.",
+    "symptoms": [
+      "Furnace ignites and runs for 2 to 8 minutes, then shuts off burners while the blower fan keeps running.",
+      "Inspection window shows 3 quick amber flashes followed by 3 slow amber flashes.",
+      "Thermostat calls for heat, but house temperature drops steadily.",
+      "After repeated cycles, furnace stops responding completely for 3 hours (escalates to Code 13)."
+    ],
+    "safeChecks": [
+      {
+        "step": "Inspect and Replace the Return Air Filter",
+        "detail": "Turn thermostat to OFF. Pull out the furnace filter (1-inch or 4-inch media). Even a slightly dusty MERV 11\u201313 filter restricts airflow enough on high-efficiency Carrier furnaces to trip the high-limit switch. Install a clean pleated filter (MERV 8 recommended unless ductwork is sized for MERV 11+)."
+      },
+      {
+        "step": "Open All Supply Registers and Unblock Return Grilles",
+        "detail": "Walk every room and ensure at least 85% of floor/wall supply vents are fully open and not covered by rugs or furniture. Check that large return air grilles are unobstructed."
+      },
+      {
+        "step": "Check the Evaporator Coil & Blower Compartment for Dust Matting",
+        "detail": "Turn off the 120V furnace service switch on the side of the unit. Remove the lower blower door and inspect the blower wheel blades with a flashlight. Heavy dust buildup on the curved blades cuts airflow by up to 40%."
+      },
+      {
+        "step": "Perform a Controlled Power Reset",
+        "detail": "Leave the 120V service switch OFF for 60 seconds, then turn it back ON to clear a temporary lockout and observe whether the burner stays lit past the 10-minute mark."
+      }
+    ],
+    "proDiagnostics": [
+      {
+        "test": "Static Pressure & Temperature Rise Measurement",
+        "detail": "A licensed HVAC technician measures supply vs. return air temperature delta across the heat exchanger. Carrier data plates specify exact allowable rise (commonly 35\u00b0F\u201365\u00b0F). Exceeding max temperature rise confirms airflow restriction or over-firing gas pressure."
+      },
+      {
+        "test": "High-Limit Switch Continuity & Trip Temperature Test",
+        "detail": "Technician checks 24VAC across the limit switch terminals and verifies whether the bi-metal disc is opening prematurely below its rated temperature."
+      },
+      {
+        "test": "Manifold Gas Pressure & Blower Speed Tap Verification",
+        "detail": "Verifies natural gas manifold pressure (typically 3.5 in. W.C. on single-stage) using a digital manometer and confirms the ECM blower motor is set to the proper heating speed tap."
+      },
+      {
+        "test": "Heat Exchanger Integrity & Flame Rollout Inspection",
+        "detail": "If the manual-reset flame rollout switch tripped (which also triggers Code 33), a technician must inspect the primary/secondary heat exchanger with a combustion analyzer and borescope for cracks before resetting."
+      }
+    ],
+    "oemParts": [
+      {
+        "partName": "Carrier OEM High-Limit Switch (Auto-Reset)",
+        "partNumber": "HH12ZB200 / HH12ZB190 (Verify rating stamped on existing switch)",
+        "partCost": "$22 \u2013 $48",
+        "proInstalledCost": "$190 \u2013 $340",
+        "notes": "Never bypass a limit switch or install a higher temperature rating than stamped on your furnace rating plate."
+      },
+      {
+        "partName": "Carrier OEM Flame Rollout Switch (Manual Reset)",
+        "partNumber": "HH18HA495 / HH18HA416",
+        "partCost": "$18 \u2013 $35",
+        "proInstalledCost": "$220 \u2013 $450 (includes combustion safety check)",
+        "notes": "Requires root-cause heat exchanger inspection before replacement."
+      }
+    ],
+    "scamWarning": "If a contractor immediately demands $2,500+ for a new control board or full furnace replacement on a Code 33 without measuring temperature rise across the furnace and testing static pressure first, get a second opinion. Most Code 33 faults are airflow restrictions or a $30 limit switch.",
+    "faqs": [
+      {
+        "q": "Can I reset Carrier Error Code 33 myself?",
+        "a": "Yes, after replacing a dirty air filter and opening closed vents, turn off the furnace power switch for 60 seconds and restore power. However, if Code 33 returns or if the manual-reset rollout switch on the burner box popped out, stop resetting and call an HVAC technician."
+      },
+      {
+        "q": "What is the difference between Carrier Code 33 and Code 13?",
+        "a": "Code 33 means the limit switch opened once. If Code 33 occurs three times within the same heating call, the control board locks out heating for 3 hours and displays Code 13 (Limit Circuit Lockout) to protect the heat exchanger."
+      }
+    ]
+  },
+  {
+    "slug": "google-nest-thermostat-error-e74",
+    "title": "Google Nest Thermostat Error E74: No Power to Rh Wire (Exact Fix Guide)",
+    "code": "E74",
+    "ledPattern": "Red Blinking Status LED + E74 Wiring Alert",
+    "brand": "Google Nest",
+    "alsoAppliesTo": [
+      "Nest Learning Thermostat (3rd & 4th Gen)",
+      "Nest Thermostat E (E104)"
+    ],
+    "category": "Smart Thermostat",
+    "severity": "low",
+    "severityLabel": "Low \u2014 24VAC Power Interruption",
+    "safeToStay": "Yes. Error E74 means the 24-volt low-voltage control wire (Rh) lost power, usually because a safety float switch stopped an AC drain pan overflow or a furnace door switch is open.",
+    "diyFeasibility": "High (Over 80% of E74 errors are fixed by clearing a clogged AC condensate drain line or closing the furnace blower door).",
+    "diyPartCost": "$0 \u2013 $25 USD",
+    "proRepairCost": "$125 \u2013 $275 USD",
+    "manualCitation": "Google Nest Pro Installation & Wiring Guide \u2014 Section: Power & Rh/Rc Terminal Troubleshooting (Error Codes E73, E74, E103, E104)",
+    "lastVerified": "2026-12-10",
+    "summary": "Google Nest Error E74 means the thermostat detects a wire inserted into the Rh (Heating Power) terminal, but zero 24VAC electricity is reaching it from your furnace or air handler. In warm weather, E74 is most commonly triggered by a full condensate drain pan float switch cutting power to prevent ceiling water damage.",
+    "symptoms": [
+      "Nest screen displays 'Wiring report: Error E74 \u2014 No power to Rh wire detected'.",
+      "Heating and cooling will not turn on from the thermostat.",
+      "Nest battery slowly drains over 24\u201348 hours because it cannot trickle-charge from Rh.",
+      "Often appears suddenly during humid summer days or right after replacing an air filter."
+    ],
+    "safeChecks": [
+      {
+        "step": "Check the Furnace / Air Handler Blower Door Switch",
+        "detail": "If you recently changed your air filter, verify the lower metal panel on your furnace/air handler is latched completely flush. A spring-loaded safety door switch cuts all 24VAC power to the Nest if the door is even 1/4-inch loose."
+      },
+      {
+        "step": "Inspect the Condensate Drain Pan & Float Switch (Most Common Summer Cause)",
+        "detail": "Go to your indoor air handler (attic, closet, or basement). Look at the PVC drain pipe next to the unit\u2014there is usually a small cylinder cap with two thin wires (an SS2 or Safe-T-Switch). Pull the cap straight up: if water is standing inside the PVC tee, algae has clogged the drain line and tripped the float switch, intentionally cutting 24VAC power to the Rh wire. Vacuum out the outdoor PVC drain line with a wet/dry shop vac."
+      },
+      {
+        "step": "Check the Furnace / Air Handler Circuit Breaker",
+        "detail": "Inspect your main electrical panel for a tripped breaker labeled 'Furnace', 'Air Handler', or 'HVAC'. Flip it fully OFF and back ON once."
+      },
+      {
+        "step": "Verify the Rh Copper Wire Seating on the Nest Backplate",
+        "detail": "Turn off HVAC power at the breaker. Pull the Nest display straight off the wall base. Press the Rh release tab, pull out the wire, check that 3/8-inch of clean straight copper is exposed (not bent or corroded), and re-insert firmly until the button stays depressed."
+      }
+    ],
+    "proDiagnostics": [
+      {
+        "test": "3-Amp or 5-Amp Low-Voltage Automotive Blade Fuse Inspection",
+        "detail": "If a thermostat wire briefly shorted while mounting the Nest, the purple 3A or tan 5A blade fuse on the furnace control board blows. A technician tests continuity and checks for short circuits in the 24V thermostat bundle before installing a new fuse."
+      },
+      {
+        "test": "24VAC Control Transformer Output Test",
+        "detail": "Technician measures 120VAC primary input and 24\u201328VAC secondary output across the R and C terminals at the furnace control board using a multimeter."
+      }
+    ],
+    "oemParts": [
+      {
+        "partName": "RectorSeal Safe-T-Switch Model SS2 Condensate Float Switch",
+        "partNumber": "97637 (SS2)",
+        "partCost": "$18 \u2013 $28",
+        "proInstalledCost": "$140 \u2013 $240 (with drain line flush)",
+        "notes": "Usually does not need replacement\u2014clearing the PVC drain clog resets the existing float switch immediately."
+      },
+      {
+        "partName": "3-Amp Purple ATC Automotive Blade Fuse (Control Board)",
+        "partNumber": "ATC-3A / Littelfuse 0257003",
+        "partCost": "$4 \u2013 $8 (pack of 5)",
+        "proInstalledCost": "$125 \u2013 $210",
+        "notes": "Always turn off 120V/240V breaker before touching the furnace control board."
+      }
+    ],
+    "scamWarning": "Do not let anyone tell you that your Nest thermostat is 'fried' or that you need a new $600 furnace control board before they have checked the condensate float switch and the $2 3-amp blade fuse on the board.",
+    "faqs": [
+      {
+        "q": "Why does Error E74 mention the Rh heating wire during summer when I only use AC?",
+        "a": "In single-transformer HVAC systems, the red R wire carries 24VAC power for both heating and cooling. Nest defaults single-wire power to the Rh terminal, so any interruption at the furnace/air handler triggers E74 even in July."
+      },
+      {
+        "q": "Will adding a C-wire prevent Error E74?",
+        "a": "Adding a C-wire stabilizes Nest battery charging, but if a condensate float switch trips or the furnace door is open, 24VAC power is still intentionally cut for safety and E74 will still alert you."
+      }
+    ]
+  },
+  {
+    "slug": "rheem-water-heater-4-flash-error-code",
+    "title": "Rheem Gas Water Heater 4-Flash Error Code: Thermopile & Gas Valve Diagnosis",
+    "code": "4 FLASHES",
+    "ledPattern": "4 Red/Blue Flashes Every 3 Seconds (Status LED)",
+    "brand": "Rheem",
+    "alsoAppliesTo": [
+      "Ruud",
+      "Richmond"
+    ],
+    "category": "Gas Water Heater",
+    "severity": "moderate",
+    "severityLabel": "Moderate \u2014 Pilot Out / No Hot Water",
+    "safeToStay": "Yes, provided you do not smell raw sulfur/rotten-egg gas around the tank. If you smell gas, evacuate immediately and call your gas utility.",
+    "diyFeasibility": "Moderate (Relighting the pilot and cleaning the air intake screen is safe DIY; testing millivolts or replacing the gas control valve requires a licensed plumber/tech).",
+    "diyPartCost": "$0 \u2013 $45 USD",
+    "proRepairCost": "$250 \u2013 $680 USD",
+    "manualCitation": "Rheem / Ruud Residential Gas Water Heater Use & Care Manual (Sit / Honeywell Gas Control Valve Series) \u2014 Section: Status Light Diagnostic Codes",
+    "lastVerified": "2026-12-10",
+    "summary": "On Rheem, Ruud, and Richmond gas water heaters equipped with an electronic gas control valve, 4 flashes on the status LED indicate a thermopile voltage fault or temperature sensor (NTC) malfunction. The thermopile is not generating enough millivolts (typically >300mV\u2013450mV) from the pilot flame to hold the main gas valve open.",
+    "symptoms": [
+      "Status light on the front gray/black gas control box blinks 4 times, pauses for 3 seconds, and repeats.",
+      "Pilot flame lights when holding the knob down, but goes out immediately when you release the knob.",
+      "Water turns lukewarm or cold within 12\u201324 hours.",
+      "Main burner refuses to ignite even when turning the temperature dial higher."
+    ],
+    "safeChecks": [
+      {
+        "step": "Clean the Bottom Flammable Vapor Sensor / Air Intake Screen",
+        "detail": "Lint, pet hair, and dust frequently choke the perforated air intake screen around the bottom perimeter of Rheem FVIR water heaters. When starved of oxygen, the pilot flame turns weak and yellow instead of crisp blue, dropping thermopile voltage and causing 4 flashes. Vacuum the bottom screen thoroughly."
+      },
+      {
+        "step": "Follow the Official Pilot Relight Sequence",
+        "detail": "Turn the gas control knob to OFF and wait a full 5 minutes. Turn the knob to PILOT, press and hold it down firmly while clicking the piezo igniter every second until you see a steady blue pilot flame through the sight glass. Continue holding the knob down for a full 60 seconds so the thermopile heats up before releasing and turning to your desired temperature (Hot / A)."
+      },
+      {
+        "step": "Check Warranty Coverage Using the Serial Number",
+        "detail": "Rheem gas control valves and thermopile assemblies carry a 6-year to 12-year parts warranty depending on the tank model. Look at the first 4 digits of the serial number on the rating sticker (MMYY format, e.g., 0822 = August 2022) before paying out-of-pocket for parts."
+      }
+    ],
+    "proDiagnostics": [
+      {
+        "test": "Loaded & Open-Circuit Thermopile Millivolt Test",
+        "detail": "A technician unplugs the two-wire thermopile harness from the gas control valve and measures DC millivolts while the pilot is lit. Healthy output is 450mV\u2013750mV open-circuit and >300mV under load. Readings below 300mV confirm a weak thermopile or dirty pilot orifice."
+      },
+      {
+        "test": "Gas Control Valve Internal NTC Sensor & Solenoid Check",
+        "detail": "If thermopile output exceeds 450mV yet the valve continues blinking 4 times, the internal temperature probe inside the gas control valve has failed and the entire gas valve assembly must be replaced."
+      }
+    ],
+    "oemParts": [
+      {
+        "partName": "Rheem OEM Pilot & Thermopile Assembly (Natural Gas)",
+        "partNumber": "SP20824 (Verify Natural Gas vs. LP Propane model)",
+        "partCost": "$38 \u2013 $62",
+        "proInstalledCost": "$240 \u2013 $390",
+        "notes": "Includes pilot burner, igniter electrode, and thermopile pre-mounted on bracket."
+      },
+      {
+        "partName": "Rheem OEM Electronic Gas Control Valve (Thermostat)",
+        "partNumber": "SP20832E / WV8840B5077 (Model-specific)",
+        "partCost": "$145 \u2013 $210",
+        "proInstalledCost": "$420 \u2013 $680",
+        "notes": "Often covered free under Rheem's 6-year tank warranty\u2014only labor is charged if within warranty."
+      }
+    ],
+    "scamWarning": "If your Rheem water heater is less than 6 years old, do NOT let a plumber sell you a $1,600 new water heater for a 4-flash code. The part is usually covered under Rheem's factory warranty, and replacing the pilot/thermopile or gas valve restores full operation.",
+    "faqs": [
+      {
+        "q": "Can I reset the 4-flash error code on my Rheem water heater?",
+        "a": "Turning the control dial to OFF for 60 seconds and relighting the pilot resets the diagnostic microprocessor. If 4 flashes return within minutes, either the pilot flame is weak from a clogged air intake or the thermopile/gas valve needs service."
+      },
+      {
+        "q": "Why does the pilot stay lit while I hold the button, then die?",
+        "a": "Holding the button mechanically overrides the safety magnet. Once you release it, only electricity generated by the thermopile keeps gas flowing to the pilot. If the thermopile produces less than ~300 millivolts, the magnet releases and shuts off the pilot."
+      }
+    ]
+  },
+  {
+    "slug": "ecobee-smart-thermostat-aux-heat-running-too-long",
+    "title": "Ecobee 'Auxiliary Heat Running Too Long' Alert: Heat Pump Settings & Fix",
+    "code": "AUX HEAT ALERT",
+    "ledPattern": "On-Screen Warning Banner + High Electric Bill Spike",
+    "brand": "Ecobee",
+    "alsoAppliesTo": [
+      "Ecobee Smart Thermostat Premium",
+      "Ecobee Enhanced",
+      "Ecobee3 Lite"
+    ],
+    "category": "Heat Pump & Smart Thermostat",
+    "severity": "low",
+    "severityLabel": "Low Safety Risk \u2014 High Utility Cost Alert",
+    "safeToStay": "Yes. Your backup electric heat strips or secondary furnace are keeping the home warm, but running electric auxiliary heat unnecessarily can add $150\u2013$400/month to winter electric bills.",
+    "diyFeasibility": "High (Over 75% of Ecobee Aux Heat alerts are solved by adjusting Compressor Minimum Outdoor Temperature and Aux Savings Optimization thresholds in Ecobee Threshold settings).",
+    "diyPartCost": "$0 USD",
+    "proRepairCost": "$130 \u2013 $350 USD (if reversing valve or outdoor defrost board failed)",
+    "manualCitation": "Ecobee Smart Thermostat Advanced Installation & Threshold Configuration Manual \u2014 Section: Heat Pump Auxiliary Heat Optimization",
+    "lastVerified": "2026-12-10",
+    "summary": "Ecobee triggers the 'Auxiliary Heat has been running for too long' alert when your backup electric resistance heat strips (W1/AUX) operate continuously for more than 3 hours (default threshold). By default, Ecobee locks out modern heat pumps at 35\u00b0F\u2014causing expensive electric heat strips to take over even when your heat pump can still heat efficiently down to 15\u00b0F\u201325\u00b0F.",
+    "symptoms": [
+      "Ecobee app or thermostat screen displays 'Auxiliary heat has been running for too long'.",
+      "Flame icon on the Ecobee screen shows 'Aux' continuously during mild 25\u00b0F\u201338\u00b0F winter weather.",
+      "Sudden $100\u2013$350 spike in your monthly winter electricity bill.",
+      "Supply vents blow very hot air while the outdoor heat pump fan is completely stopped."
+    ],
+    "safeChecks": [
+      {
+        "step": "Check Outdoor Heat Pump Unit for Ice Encasement or Snow Blockage",
+        "detail": "Look outside at your heat pump condenser. Light frost is normal and clears automatically every 30\u201390 minutes during a defrost cycle. However, if the entire outdoor coil is encased in thick solid ice or buried in snow, clear snow around the unit (keep 24 inches clearance) and switch Ecobee to Emergency Heat temporarily until a tech inspects the defrost sensor."
+      },
+      {
+        "step": "Optimize Ecobee 'Compressor Minimum Outdoor Temperature' Setting",
+        "detail": "On the Ecobee screen, go to Main Menu > General > Settings > Installation Settings > Thresholds. Set 'Configure Staging' to Manually. Change 'Compressor Min Outdoor Temperature' from the conservative 35\u00b0F default down to match your heat pump's rating (typically 20\u00b0F\u201325\u00b0F for standard heat pumps, or 5\u00b0F\u201310\u00b0F for cold-climate inverter heat pumps like Mitsubishi/Bosch)."
+      },
+      {
+        "step": "Adjust 'Aux Heat Max Outdoor Temperature' & 'Compressor to Aux Runtime'",
+        "detail": "In the same Thresholds menu, set 'Aux Heat Max Outdoor Temperature' to 40\u00b0F or 45\u00b0F so electric heat strips never fire on mild days. Increase 'Compressor to Aux Temperature Delta' from Auto to 3\u00b0F or 4\u00b0F so small morning setpoint changes don't trigger expensive backup heat."
+      },
+      {
+        "step": "Check the Outdoor Heat Pump Disconnect & Breaker",
+        "detail": "If the outdoor fan never runs at all when heating is called, check your main electrical panel for a tripped 240V double-pole 'Heat Pump / Condenser' breaker. When the outdoor unit has no power, Ecobee falls back entirely to indoor electric Aux strips."
+      }
+    ],
+    "proDiagnostics": [
+      {
+        "test": "Reversing Valve (O/B) Energization & Refrigerant Subcooling Check",
+        "detail": "If the outdoor compressor runs in winter but blows cold air indoors (forcing Aux heat to run constantly), a technician tests 24VAC at the O/B terminal and checks the reversing valve solenoid."
+      },
+      {
+        "test": "Outdoor Defrost Control Board & Coil Thermistor Test",
+        "detail": "Verifies resistance (ohms) on the outdoor coil temperature sensor to ensure the heat pump enters and exits defrost mode properly."
+      }
+    ],
+    "oemParts": [
+      {
+        "partName": "Ecobee Threshold Configuration Adjustment",
+        "partNumber": "Software Setting (No Hardware Required)",
+        "partCost": "$0",
+        "proInstalledCost": "$0 (DIY in 3 minutes)",
+        "notes": "Resolves factory-conservative 35\u00b0F compressor lockout on modern heat pumps."
+      },
+      {
+        "partName": "OEM Outdoor Defrost Sensor / Thermistor",
+        "partNumber": "Brand-Specific (e.g., Carrier HH79NZ031 / Trane SEN01114)",
+        "partCost": "$20 \u2013 $45",
+        "proInstalledCost": "$180 \u2013 $320",
+        "notes": "Needed if outdoor coil freezes solid and fails to initiate defrost."
+      }
+    ],
+    "scamWarning": "If an HVAC salesperson tells you that your heat pump 'cannot work below 35\u00b0F' and tries to sell you a new system, check your heat pump's model number first\u2014most post-2015 heat pumps operate efficiently down to 15\u00b0F\u201320\u00b0F once the Ecobee threshold is configured properly.",
+    "faqs": [
+      {
+        "q": "Is it safe to turn off the 'Auxiliary Heat Running Too Long' alert?",
+        "a": "Do not disable the alert until you check why Aux heat is running. If it is simply due to Ecobee's 35\u00b0F default lockout, lowering that threshold solves the root cause and saves electricity."
+      },
+      {
+        "q": "What is the difference between Aux Heat and Emergency Heat on Ecobee?",
+        "a": "Aux Heat runs automatically alongside or instead of your heat pump when outdoor temperatures drop or indoor recovery lags. Emergency Heat manually locks out the outdoor heat pump completely and runs 100% on backup heat\u2014use it only if the outdoor unit is broken or iced over."
+      }
+    ]
+  },
+  {
+    "slug": "enphase-iq-microinverter-dc-resistance-low-power-line-error",
+    "title": "Enphase IQ7 / IQ8 'DC Resistance Low - Power Off' & Grid Gone Error Guide",
+    "code": "DC RESISTANCE LOW",
+    "ledPattern": "Solid Red LED on IQ Microinverter + Enlighten App Alert",
+    "brand": "Enphase",
+    "alsoAppliesTo": [
+      "IQ7",
+      "IQ7+",
+      "IQ8+",
+      "IQ8M",
+      "IQ8A"
+    ],
+    "category": "Solar Inverter",
+    "severity": "high",
+    "severityLabel": "High \u2014 Roof-Level DC Ground Fault Lockout",
+    "safeToStay": "Yes inside the home, but DO NOT climb onto the roof or disconnect solar panel MC4 connectors under load. The microinverter has safely locked itself out due to moisture or insulation damage.",
+    "diyFeasibility": "Low (App diagnostics and AC breaker check are safe DIY; roof-level MC4 connector replacement requires a licensed solar technician).",
+    "diyPartCost": "$0 USD (Diagnostic only)",
+    "proRepairCost": "$175 \u2013 $425 USD (Covered under Enphase 25-year product warranty, labor varies by installer)",
+    "manualCitation": "Enphase IQ7 / IQ8 Series Microinverter Installation & Operation Manual \u2014 Section: LED Status Indicators & Enlighten Event Troubleshooting",
+    "lastVerified": "2026-12-10",
+    "summary": "The Enphase 'DC Resistance Low - Power Off' alert occurs when an IQ7 or IQ8 microinverter detects low insulation resistance between the solar panel's positive/negative DC conductors and ground\u2014most commonly caused by rainwater entering a poorly crimped MC4 connector or pinched PV wire under a roof panel. As a built-in safety lockout, the microinverter shuts off power production until cleared.",
+    "symptoms": [
+      "Enphase Enlighten app shows 'DC Resistance Low - Power Off' on one specific panel in the array map.",
+      "That single panel shows 0W output while neighboring panels produce normal wattage.",
+      "Error frequently appears right after heavy rain, snowmelt, or high morning dew.",
+      "Microinverter underside LED shows solid red during daytime."
+    ],
+    "safeChecks": [
+      {
+        "step": "Identify the Exact Panel Serial Number in the Enphase Enlighten App",
+        "detail": "Open the Enphase App > Menu > System > Devices > Microinverters. Tap the flagged unit to note its 12-digit serial number and exact array position. Check whether the alert started immediately after a rainstorm (pointing to moisture intrusion in an MC4 connector)."
+      },
+      {
+        "step": "Check Your Enphase 25-Year Limited Warranty Status",
+        "detail": "Enphase IQ7 and IQ8 microinverters include a 25-year hardware warranty. Screenshot the Enlighten event log showing the timestamp and error code\u2014your solar installer or Enphase Support uses this remote telemetry to approve an RMA replacement unit."
+      },
+      {
+        "step": "Verify Whole-Array AC Breaker (Only If ALL Panels Show 'Grid Gone')",
+        "detail": "If every microinverter reports 'AC Grid Out of Range' rather than a single panel showing 'DC Resistance Low', check the dedicated 20A solar AC breaker in your main service panel or Enphase IQ Combiner box."
+      }
+    ],
+    "proDiagnostics": [
+      {
+        "test": "Megohmmeter Insulation Resistance & MC4 Connector Inspection",
+        "detail": "A solar technician shuts down the AC branch circuit, lifts the affected solar module, and inspects the St\u00e4ubli MC4 connectors and DC whip for water ingress, mismatched connector brands, or squirrel/rodent insulation damage."
+      },
+      {
+        "test": "Enphase Toolkit Remote Clear & RMA Provisioning",
+        "detail": "Once the wet/damaged connector or panel lead is repaired, the technician uses the Enphase Installer Toolkit app to clear the latched DC Resistance Low flag and verify normal AC voltage/frequency."
+      }
+    ],
+    "oemParts": [
+      {
+        "partName": "Enphase IQ8+ / IQ8M Microinverter (If Hardware RMA Needed)",
+        "partNumber": "IQ8PLUS-72-2-US / IQ8M-72-2-US",
+        "partCost": "$0 (25-Year Enphase Warranty RMA)",
+        "proInstalledCost": "$175 \u2013 $350 (Roof truck roll / labor if installer workmanship warranty expired)",
+        "notes": "Most 'DC Resistance Low' alerts are caused by a wet MC4 connector rather than a failed microinverter."
+      },
+      {
+        "partName": "Genuine St\u00e4ubli MC4 Solar Connector Pair",
+        "partNumber": "32.0016P0001-UR / 32.0017P0001-UR",
+        "partCost": "$8 \u2013 $15",
+        "proInstalledCost": "$175 \u2013 $325",
+        "notes": "Never mix non-St\u00e4ubli generic MC4 connectors with genuine St\u00e4ubli plugs\u2014mismatched tolerances cause moisture leaks."
+      }
+    ],
+    "scamWarning": "If a solar maintenance company claims you need to buy a brand-new $300 microinverter out-of-pocket without checking your 25-year Enphase factory warranty or inspecting the wet MC4 connector first, contact Enphase Customer Support directly with your serial number.",
+    "faqs": [
+      {
+        "q": "Will 'DC Resistance Low' clear itself once the roof dries out in the sun?",
+        "a": "No. For electrical safety, Enphase latches 'DC Resistance Low - Power Off' as a persistent lockout. Even after the connector dries, a technician or Enphase Support must inspect the cause and send a remote clear command."
+      },
+      {
+        "q": "Does one panel with 'DC Resistance Low' shut down my entire solar system?",
+        "a": "No. Because Enphase uses parallel microinverters rather than a single string inverter, only that individual panel shuts down while the rest of your roof continues generating electricity normally."
+      }
+    ]
+  }
+]

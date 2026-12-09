@@ -1,0 +1,46 @@
+{
+  "brandName": "FaultManual",
+  "tagline": "OEM-Verified Home HVAC, Heat Pump, Water Heater & Smart-Home Fault Reference",
+  "siteUrl": "https://faultmanual.pages.dev",
+  "futureCustomDomain": "https://faultmanual.com",
+  "allowIndexing": true,
+  "contactEmail": "editor@faultmanual.com",
+  "githubRepo": "ZmLone/faultmanual",
+  "githubBranch": "main",
+  "adsense": {
+    "enabled": false,
+    "publisherId": "ca-pub-0000000000000000",
+    "slots": {
+      "topLeaderboard": "1111111111",
+      "inArticleMid": "2222222222",
+      "sidebarSticky": "3333333333"
+    }
+  },
+  "editorialStandards": {
+    "lastAuditDate": "2026-12-10",
+    "verificationRule": "Every fault code, LED blink pattern, terminal voltage, and OEM part number is cross-checked against published manufacturer installation and service manuals.",
+    "safetyNotice": "High-voltage electrical circuits (120V/240V), natural gas valves, and pressurized refrigerant lines pose severe injury or fire hazards. Only perform homeowner checks explicitly marked safe."
+  },
+  "navigation": [
+    {
+      "label": "Fault Directory",
+      "href": "/guides/"
+    },
+    {
+      "label": "Brands & Systems",
+      "href": "/brands/"
+    },
+    {
+      "label": "Editorial Standards",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  title={`Contact Editorial Desk — ${site.brandName}`}
+  description={`Submit an OEM manual correction, request a fault code guide, or contact the ${site.brandName} editorial team.`}
+>
+  <div class="container" style="max-width:760px;">
+    <div class="spec-panel" style="padding:2rem;">
+      <span class="mono-tag" style="color:var(--amber-ink);">EDITORIAL & TECHNICAL DESK</span>
+      <h1 style="font-size:2rem;margin:0.35rem 0 0.75rem;">Contact {site.brandName}</h1>
+      <p style="color:var(--ink-secondary);margin-bottom:1.5rem;">
+        Have an official OEM service manual revision to report, or want us to verify a specific HVAC, heat pump, water heater, or solar error code? Reach our editorial desk directly.
+      </p>
+
+      <div style="background:var(--bg-subtle);border:1.5px solid var(--ink-primary);padding:1.1rem;border-radius:var(--radius-sm);margin-bottom:1.5rem;">
+        <div class="mono-tag">DIRECT EDITORIAL EMAIL</div>
+        <div style="font-size:1.1rem;font-weight:700;margin-top:0.25rem;">
+          <a href={`mailto:${site.contactEmail}`} style="text-decoration:underline;">{site.contactEmail}</a>
+        </div>
+      </div>
+
+      <form id="contact-form" style="display:grid;gap:1rem;">
+        <div>
+          <label class="mono-tag" style="display:block;margin-bottom:0.35rem;">YOUR NAME</label>
+          <input type="text" id="c-name" required class="input-field" placeholder="e.g., Alex Rivera" />
+        </div>
+        <div>
+          <label class="mono-tag" style="display:block;margin-bottom:0.35rem;">YOUR EMAIL</label>
+          <input type="email" id="c-email" required class="input-field" placeholder="alex@example.com" />
+        </div>
+        <div>
+          <label class="mono-tag" style="display:block;margin-bottom:0.35rem;">BRAND, MODEL & FAULT CODE / INQUIRY</label>
+          <textarea id="c-msg" rows="5" required class="input-field" placeholder="Include manufacturer, model number, error code, and any manual reference..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Compose Editorial Message &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <script define:vars={{ contactEmail: site.contactEmail }}>
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value;
+      const email = document.getElementById('c-email').value;
+      const msg = document.getElementById('c-msg').value;
+      const subject = encodeURIComponent(`[FaultManual Inquiry] From ${name}`);
+      const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</BaseLayout>

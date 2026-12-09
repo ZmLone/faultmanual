@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  title={`Terms of Service — ${site.brandName}`}
+  description={`Terms of use and intellectual property notices for ${site.brandName}.`}
+>
+  <div class="container" style="max-width:860px;">
+    <div class="spec-panel" style="padding:2rem;">
+      <span class="mono-tag" style="color:var(--ink-muted);">TERMS OF USE</span>
+      <h1 style="font-size:2rem;margin:0.35rem 0 1rem;">Terms of Service</h1>
+      <p>
+        By accessing or reading <strong>{site.brandName}</strong>, you agree to be bound by these Terms of Service and our <a href="/disclaimer/" style="text-decoration:underline;font-weight:700;">Safety & Liability Disclaimer</a>.
+      </p>
+      <h2>1. Informational Reference Only</h2>
+      <p>
+        Content on this site is provided "as is" without warranties of any kind. Repair cost ranges represent typical US national averages and may vary by region, equipment accessibility, and local permitting requirements.
+      </p>
+      <h2>2. Trademarks & OEM Part Numbers</h2>
+      <p>
+        Carrier, Bryant, Payne, Google Nest, Ecobee, Rheem, Ruud, Richmond, Enphase, Trane, Lennox, and all other brand names or OEM part numbers referenced on this site are trademarks of their respective owners and are used strictly for identification and compatibility reference.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

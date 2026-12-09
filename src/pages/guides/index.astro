@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.json';
+import guides from '../../data/guides.json';
+
+const brands = [...new Set(guides.map((g) => g.brand))];
+const categories = [...new Set(guides.map((g) => g.category))];
+---
+
+<BaseLayout
+  title={`Complete Fault Code & LED Blink Directory — ${site.brandName}`}
+  description="Browse all OEM-verified HVAC, furnace, heat pump, water heater, smart thermostat, and solar microinverter fault codes with safe diagnostic checklists and repair cost tables."
+>
+  <div class="container">
+    <div style="margin-bottom:1.75rem;">
+      <span class="mono-tag" style="color:var(--ink-muted);">MASTER TECHNICAL DIRECTORY</span>
+      <h1 style="font-size:2.1rem;margin:0.25rem 0 0.6rem;">All Verified Fault Codes & Diagnostic Manuals</h1>
+      <p style="color:var(--ink-secondary);max-width:740px;margin:0;">
+        Filter by manufacturer, equipment category, or fault code below. Every entry includes primary OEM manual citations, safe homeowner checks, and US fair-price repair benchmarks.
+      </p>
+    </div>
+
+    <div class="spec-panel" style="padding:1.15rem;margin-bottom:1.75rem;display:flex;gap:0.85rem;flex-wrap:wrap;">
+      <input id="dir-search" type="search" class="input-field" style="flex:2;min-width:220px;" placeholder="Filter by error code, symptom, or part..." />
+      <select id="dir-brand" class="input-field" style="flex:1;min-width:160px;">
+        <option value="">All Brands</option>
+        {brands.map((b) => <option value={b}>{b}</option>)}
+      </select>
+      <select id="dir-cat" class="input-field" style="flex:1;min-width:160px;">
+        <option value="">All Categories</option>
+        {categories.map((c) => <option value={c}>{c}</option>)}
+      </select>
+    </div>
+
+    <div id="dir-list" style="display:grid;gap:1.1rem;">
+      {guides.map((g) => (
+        <article
+          class="spec-panel guide-row"
+          data-brand={g.brand}
+          data-category={g.category}
+          data-search={`${g.title} ${g.code} ${g.ledPattern} ${g.brand} ${g.alsoAppliesTo.join(' ')} ${g.category} ${g.summary}`.toLowerCase()}
+          style="padding:1.25rem;"
+        >
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.65rem;">
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+              <span class="badge badge-code">{g.brand} // {g.code}</span>
+              <span class={`badge badge-${g.severity}`}>{g.severityLabel}</span>
+              <span class="mono-tag" style="color:var(--ink-muted);">{g.category}</span>
+            </div>
+            <span class="mono-tag" style="color:var(--ink-muted);">VERIFIED: {g.lastVerified}</span>
+          </div>
+
+          <h2 style="font-size:1.25rem;margin:0 0 0.5rem;">
+            <a href={`/guides/${g.slug}/`}>{g.title}</a>
+          </h2>
+          <p style="font-size:0.94rem;color:var(--ink-secondary);margin:0 0 1rem;">
+            {g.summary}
+          </p>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--border-grid);padding-top:0.85rem;">
+            <div style="font-size:0.86rem;display:flex;gap:1.5rem;flex-wrap:wrap;">
+              <span><strong>LED / Display:</strong> <code>{g.ledPattern}</code></span>
+              <span><strong>DIY Part Cost:</strong> {g.diyPartCost}</span>
+              <span><strong>Pro Total Avg:</strong> {g.proRepairCost}</span>
+            </div>
+            <a href={`/guides/${g.slug}/`} class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.85rem;">
+              Read Full Manual &rarr;
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <script is:inline>
+    const sInput = document.getElementById('dir-search');
+    const bSelect = document.getElementById('dir-brand');
+    const cSelect = document.getElementById('dir-cat');
+    const rows = document.querySelectorAll('.guide-row');
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('q')) sInput.value = params.get('q');
+    if (params.get('category')) cSelect.value = params.get('category');
+
+    function filterRows() {
+      const q = sInput.value.trim().toLowerCase();
+      const b = bSelect.value;
+      const c = cSelect.value;
+
+      rows.forEach((row) => {
+        const okQ = !q || row.dataset.search.includes(q);
+        const okB = !b || row.dataset.brand === b;
+        const okC = !c || row.dataset.category === c;
+        row.style.display = (okQ && okB && okC) ? 'block' : 'none';
+      });
+    }
+
+    sInput.addEventListener('input', filterRows);
+    bSelect.addEventListener('change', filterRows);
+    cSelect.addEventListener('change', filterRows);
+    filterRows();
+  </script>
+</BaseLayout>

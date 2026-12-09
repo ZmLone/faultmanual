@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  title={`Editorial & OEM Verification Policy — ${site.brandName}`}
+  description="Our strict 4-step verification protocol for citing OEM service manuals, OEM part numbers, safety boundaries, and US repair cost ranges."
+>
+  <div class="container" style="max-width:860px;">
+    <div class="spec-panel" style="padding:2rem;">
+      <span class="mono-tag" style="color:var(--emerald-ink);">VERIFICATION PROTOCOL</span>
+      <h1 style="font-size:2rem;margin:0.35rem 0 1rem;">Editorial & OEM Verification Policy</h1>
+      <p>
+        Accuracy and physical safety are the foundational standards of {site.brandName}. Every diagnostic sheet published on this domain undergoes a four-point verification check before publication:
+      </p>
+      <ol style="display:grid;gap:0.85rem;padding-left:1.35rem;">
+        <li>
+          <strong>Primary Manufacturer Manual Citation:</strong> Every fault code and LED blink sequence must trace directly to an official installation, start-up, or service manual published by the original equipment manufacturer (OEM).
+        </li>
+        <li>
+          <strong>Strict Split-Track Safety Separation:</strong> Every guide separates zero-hazard homeowner inspections (such as air filters, circuit breakers, thermostat wiring seating, and PVC condensate lines) from procedures requiring a licensed HVAC, plumbing, electrical, or solar contractor.
+        </li>
+        <li>
+          <strong>OEM Part Number Cross-Check:</strong> Replacement component tables list genuine OEM part numbers alongside typical retail part prices and standard US contractor installed ranges so readers can evaluate quotes fairly.
+        </li>
+        <li>
+          <strong>Corrections & Updates:</strong> If a manufacturer issues a revised service bulletin or updated part cross-reference, readers can report it directly to <a href={`mailto:${site.contactEmail}`} style="text-decoration:underline;font-weight:700;">{site.contactEmail}</a> for immediate audit.
+        </li>
+      </ol>
+    </div>
+  </div>
+</BaseLayout>

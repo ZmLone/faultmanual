@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+import guides from '../data/guides.json';
+
+const brandGroups = guides.reduce((acc, guide) => {
+  if (!acc[guide.brand]) acc[guide.brand] = [];
+  acc[guide.brand].push(guide);
+  return acc;
+}, {} as Record<string, typeof guides>);
+---
+
+<BaseLayout
+  title={`Equipment Manufacturers & OEM Manual Index — ${site.brandName}`}
+  description="Browse verified fault code references organized by HVAC, water heater, smart thermostat, and solar equipment manufacturer."
+>
+  <div class="container">
+    <span class="mono-tag" style="color:var(--ink-muted);">OEM INDEX</span>
+    <h1 style="font-size:2.1rem;margin:0.25rem 0 0.75rem;">Manufacturers & Equipment Systems</h1>
+    <p style="color:var(--ink-secondary);max-width:740px;margin:0 0 2rem;">
+      Select a manufacturer below to view verified fault codes, LED blink patterns, and OEM replacement part references.
+    </p>
+
+    <div style="display:grid;gap:1.5rem;">
+      {Object.entries(brandGroups).map(([brand, items]) => (
+        <section id={brand.toLowerCase().replace(/\s+/g, '-')} class="spec-panel" style="padding:1.4rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;border-bottom:1px solid var(--border-grid);padding-bottom:0.75rem;">
+            <h2 style="font-size:1.4rem;margin:0;">{brand}</h2>
+            <span class="badge badge-code">{items.length} VERIFIED MANUAL(S)</span>
+          </div>
+          <div style="display:grid;gap:0.75rem;">
+            {items.map((g) => (
+              <a href={`/guides/${g.slug}/`} style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.85rem;background:var(--bg-paper);border:1px solid var(--border-strong);border-radius:4px;">
+                <div>
+                  <span class="mono-tag" style="color:var(--amber-ink);">{g.code} • {g.category}</span>
+                  <div style="font-weight:700;">{g.title}</div>
+                </div>
+                <span class="mono-tag">OPEN &rarr;</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  title={`Privacy Policy — ${site.brandName}`}
+  description={`Privacy Policy, cookie disclosures, and Google AdSense advertising data practices for ${site.brandName}.`}
+>
+  <div class="container" style="max-width:860px;">
+    <div class="spec-panel" style="padding:2rem;">
+      <span class="mono-tag" style="color:var(--ink-muted);">EFFECTIVE DATE: {site.editorialStandards.lastAuditDate}</span>
+      <h1 style="font-size:2rem;margin:0.35rem 0 1rem;">Privacy Policy</h1>
+      <p>
+        At <strong>{site.brandName}</strong>, we respect visitor privacy. We do not require account registration, we do not sell personal contact forms to lead aggregators, and our diagnostic lookup tools run locally in your web browser.
+      </p>
+      <h2>Log Files & Edge Infrastructure</h2>
+      <p>
+        Our website is delivered via Cloudflare Pages. Standard non-identifying network telemetry (such as anonymized IP routing, browser type, and requested URLs) may be processed at the network edge to protect against abuse and maintain site availability.
+      </p>
+      <h2>Advertising & Google AdSense Cookies</h2>
+      <p>
+        We may partner with third-party advertising networks, including Google AdSense, to display advertisements. Google uses cookies (including the DoubleClick cookie) to serve ads based on a user's prior visits to this website or other websites on the internet.
+      </p>
+      <p>
+        Users may opt out of personalized advertising by visiting <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Google Ad Settings</a> or <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">www.aboutads.info</a>.
+      </p>
+      <h2>Contact</h2>
+      <p>
+        For privacy inquiries, email <a href={`mailto:${site.contactEmail}`} style="text-decoration:underline;font-weight:700;">{site.contactEmail}</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
