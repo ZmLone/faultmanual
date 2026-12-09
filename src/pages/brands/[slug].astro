@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import site from '../../data/site.json';
+import taxonomy from '../../data/taxonomy.json';
+import guides from '../../data/guides.json';
+
+export function getStaticPaths() {
+  return taxonomy.brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand }
+  }));
+}
+
+const { brand } = Astro.props;
+const brandGuides = guides.filter((g) => g.brandSlug === brand.slug);
+---
+
+<BaseLayout
+  title={`${brand.name} Fault Codes, Product Series & OEM Service Manuals — ${site.brandName}`}
+  description={`Official OEM-verified fault codes, LED blink patterns, product lineups, and repair cost benchmarks for ${brand.name} (${brand.sisterBrands.join(', ')}).`}
+>
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="mono-tag" style="color:var(--ink-muted);margin-bottom:1rem;display:flex;gap:0.5rem;">
+      <a href="/">Home</a> <span>/</span>
+      <a href="/brands/">Manufacturers</a> <span>/</span>
+      <span style="color:var(--ink-primary);">{brand.name}</span>
+    </nav>
+
+    <section class="spec-panel" style="padding:1.85rem;margin-bottom:2rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.75rem;">
+        <span class="badge badge-code">MANUFACTURER HUB // {brand.parentGroup}</span>
+        <span class="mono-tag" style="color:var(--ink-muted);">HQ: {brand.headquarters}</span>
+      </div>
+      <h1 style="font-size:2.2rem;margin:0 0 0.75rem;">{brand.name} Fault Codes, Product Lineups &amp; OEM Manuals</h1>
+      <p style="font-size:1.03rem;color:var(--ink-secondary);max-width:920px;margin:0 0 1.25rem;">{brand.overview}</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;background:var(--bg-subtle);padding:1rem;border-radius:4px;">
+        <div>
+          <div class="mono-tag" style="color:var(--ink-muted);">SISTER / SHARED-BOARD BRANDS</div>
+          <div style="font-weight:700;margin-top:0.2rem;">{brand.sisterBrands.join(' • ')}</div>
+        </div>
+        <div>
+          <div class="mono-tag" style="color:var(--ink-muted);">DIAGNOSTIC INTERFACE / LED FORMAT</div>
+          <div style="font-weight:700;color:var(--amber-ink);margin-top:0.2rem;">{brand.ledStyle}</div>
+        </div>
+      </div>
+    </section>
+
+    <AdSlot slotKey="topLeaderboard" />
+
+    <section style="margin-bottom:2.5rem;">
+      <h2 style="font-size:1.55rem;margin:0 0 1rem;">{brand.name} Product Lineups &amp; Model Series</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:1.25rem;">
+        {brand.products.map((prod) => (
+          <a href={`/products/${prod.slug}/`} class="spec-panel" style="padding:1.25rem;display:block;">
+            <span class="mono-tag" style="color:var(--amber-ink);">{prod.category}</span>
+            <h3 style="font-size:1.15rem;margin:0.25rem 0 0.45rem;">{prod.name}</h3>
+            <div style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:0.65rem;">
+              <strong>Model Series:</strong> {prod.modelSeries}<br />
+              <strong>Interface:</strong> {prod.diagnosticInterface}
+            </div>
+            <div class="mono-tag" style="color:var(--ink-primary);">OPEN PRODUCT LINEUP &rarr;</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.55rem;margin:0 0 1rem;">Verified {brand.name} Fault Code Sheets ({brandGuides.length})</h2>
+      <div style="display:grid;gap:1.1rem;">
+        {brandGuides.map((g) => (
+          <article class="spec-panel" style="padding:1.3rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.5rem;">
+              <div style="display:flex;gap:0.5rem;align-items:center;">
+                <span class="badge badge-code">{g.code}</span>
+                <span class={`badge badge-${g.severity}`}>{g.severityLabel}</span>
+              </div>
+              <span class="mono-tag">{g.ledPattern}</span>
+            </div>
+            <h3 style="font-size:1.2rem;margin:0 0 0.45rem;"><a href={`/guides/${g.slug}/`}>{g.title}</a></h3>
+            <p style="font-size:0.93rem;color:var(--ink-secondary);margin:0 0 0.9rem;">{g.summary}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+              <span style="font-size:0.85rem;"><strong>DIY Part:</strong> {g.diyPartCost} • <strong>Pro Avg:</strong> {g.proRepairCost}</span>
+              <a href={`/guides/${g.slug}/`} class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.84rem;">Open Fault Sheet &rarr;</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

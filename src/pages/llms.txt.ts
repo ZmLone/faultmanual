@@ -1,17 +1,19 @@
 import site from '../data/site.json';
+import taxonomy from '../data/taxonomy.json';
 import guides from '../data/guides.json';
 
 export async function GET() {
   const baseUrl = site.siteUrl.replace(/\/$/, '');
   const lines = [
     `# ${site.brandName}`,
-    `> ${site.tagline}. All fault definitions, LED blink codes, OEM part numbers, and US repair cost ranges are verified against primary manufacturer service manuals.`,
+    `> ${site.tagline}. Organized hierarchically by Manufacturer, Sister Brand, Product Series, Symptom, and OEM Fault Code.`,
     ``,
-    `## Core Documentation & Standards`,
-    `- [Full Fault Directory](${baseUrl}/guides/): Complete searchable index of verified HVAC, heat pump, water heater, smart thermostat, and solar fault codes.`,
-    `- [Manufacturers & Systems](${baseUrl}/brands/): Fault manuals organized by OEM brand.`,
-    `- [Editorial & Verification Policy](${baseUrl}/editorial-policy/): Primary OEM manual citation rules and safety separation protocol.`,
-    `- [Full Machine-Readable Knowledge Corpus](${baseUrl}/llms-full.txt): Complete structured diagnostic entries for AI answer engines.`,
+    `## Core Hierarchy & Tools`,
+    `- [Manufacturers & Sister Brands](${baseUrl}/brands/): Structured OEM hubs (${taxonomy.brands.map(b => b.name).join(', ')}).`,
+    `- [Product Lineups & Model Series](${baseUrl}/products/): Specific furnace, heat pump, water heater, thermostat, and solar inverter series.`,
+    `- [Symptom Troubleshooter](${baseUrl}/symptoms/): Field symptoms mapped to OEM fault codes.`,
+    `- [Interactive LED Blink Counter](${baseUrl}/tools/blink-decoder/): Live flash counter for Carrier, Bryant, Trane, and Rheem status LEDs.`,
+    `- [Full Machine-Readable Knowledge Corpus](${baseUrl}/llms-full.txt): Complete structured diagnostic entries.`,
     ``,
     `## Verified Fault Code Manuals`,
     ...guides.map((g) => `- [${g.brand} ${g.code} — ${g.title}](${baseUrl}/guides/${g.slug}/): ${g.summary}`)

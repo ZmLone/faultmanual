@@ -5,6 +5,9 @@
     "code": "CODE 33",
     "ledPattern": "3 Short Flashes + 3 Long Flashes",
     "brand": "Carrier",
+    "brandSlug": "carrier",
+    "productSlug": "infinity-98-59mn7-furnace",
+    "productName": "Infinity 98 (59MN7) & Comfort 80 (58STA) Furnaces",
     "alsoAppliesTo": [
       "Bryant",
       "Payne"
@@ -90,11 +93,147 @@
     ]
   },
   {
+    "slug": "carrier-furnace-error-code-31",
+    "title": "Carrier Furnace Error Code 31: Pressure Switch Did Not Close (Safe Checks & Fix)",
+    "code": "CODE 31",
+    "ledPattern": "3 Short Flashes + 1 Long Flash",
+    "brand": "Carrier",
+    "brandSlug": "carrier",
+    "productSlug": "comfort-80-58sta-furnace",
+    "productName": "Comfort 80 (58STA) & Infinity 98 (59MN7) Furnaces",
+    "alsoAppliesTo": [
+      "Bryant",
+      "Payne"
+    ],
+    "category": "Gas Furnace",
+    "severity": "moderate",
+    "severityLabel": "Moderate \u2014 Draft / Venting Safety Lockout",
+    "safeToStay": "Yes, if there is no exhaust odor inside the house. The pressure switch is preventing gas ignition because proper flue exhaust draft was not confirmed.",
+    "diyFeasibility": "Moderate (Clearing outdoor PVC vent snow/leaves or straightening a kinked rubber pressure hose is safe DIY; replacing an inducer motor or pressure switch requires a pro).",
+    "diyPartCost": "$0 \u2013 $75 USD",
+    "proRepairCost": "$210 \u2013 $540 USD",
+    "manualCitation": "Carrier 59MN7 / 58STA Service & Troubleshooting Manual \u2014 Section: Code 31 Pressure Switch Diagnostics",
+    "lastVerified": "2026-12-10",
+    "summary": "Carrier Error Code 31 (3 short + 1 long amber LED flashes) means the draft inducer fan started, but the differential pressure switch failed to close within the allotted purge window. The control board refuses to energize the igniter or open the gas valve until safe exhaust venting is proven.",
+    "symptoms": [
+      "Small draft inducer fan runs for 30\u201360 seconds, then shuts off without the burners ever lighting.",
+      "Amber status LED blinks 3 rapid flashes followed by 1 slow flash.",
+      "Often occurs after heavy snowfall, freezing rain, or bird/leaf blockage in exterior PVC vent pipes."
+    ],
+    "safeChecks": [
+      {
+        "step": "Inspect Outdoor PVC Intake & Exhaust Vent Pipes",
+        "detail": "Go outside where the 2-inch or 3-inch white PVC furnace pipes exit your home's siding. Clear away snowdrifts, ice buildup, leaves, or spider/bird nests blocking the pipe openings."
+      },
+      {
+        "step": "Check the Rubber Pressure Switch Hose & Condensate Drain Trap (90%+ High-Efficiency Furnaces)",
+        "detail": "Turn off the 120V furnace power switch. Open the upper burner door and inspect the small black/red rubber tube connecting the inducer housing to the round pressure switch\u2014ensure it is not cracked, loose, or filled with water droplets. If water is sloshing inside the inducer housing, the furnace condensate drain trap is clogged."
+      }
+    ],
+    "proDiagnostics": [
+      {
+        "test": "Digital Manometer Negative Pressure (Inches W.C.) Test",
+        "detail": "Technician tees a digital manometer into the pressure switch port to verify whether the inducer motor pulls stronger negative vacuum than the switch rating stamped on the housing (e.g., -0.65 in. W.C.)."
+      },
+      {
+        "test": "Inducer Motor Amp Draw & Vent Slope Inspection",
+        "detail": "Measures inducer motor amp draw against nameplate FLA and checks horizontal PVC vent runs for sagging water bellies."
+      }
+    ],
+    "oemParts": [
+      {
+        "partName": "Carrier OEM Differential Pressure Switch",
+        "partNumber": "HK06NB124 / HK06WC076 (Match exact W.C. rating on label)",
+        "partCost": "$42 \u2013 $78",
+        "proInstalledCost": "$220 \u2013 $380",
+        "notes": "Never install a lower-rated pressure switch\u2014it compromises carbon monoxide exhaust safety."
+      },
+      {
+        "partName": "Carrier OEM Draft Inducer Motor Assembly",
+        "partNumber": "318984-753 / HC21ZE122A",
+        "partCost": "$165 \u2013 $260",
+        "proInstalledCost": "$450 \u2013 $720",
+        "notes": "Required if inducer wheel is broken or motor bearings seized."
+      }
+    ],
+    "scamWarning": "Over 50% of Code 31 calls in winter are caused by a snow-blocked exterior PVC exhaust pipe or water backed up in the condensate trap\u2014not a broken pressure switch. Always inspect your outdoor PVC pipes before paying for a service call.",
+    "faqs": [
+      {
+        "q": "Why does Carrier Code 31 happen right after a snowstorm?",
+        "a": "High-efficiency condensing furnaces vent through low-wall PVC pipes. Drifting snow blocks the exhaust pipe, preventing the pressure switch from sensing negative draft."
+      }
+    ]
+  },
+  {
+    "slug": "trane-furnace-3-flashes-pressure-switch-error",
+    "title": "Trane / American Standard Furnace 3 Flashes: Pressure Switch Fault Guide",
+    "code": "3 FLASHES",
+    "ledPattern": "3 Red Flashes + 3-Second Pause (Repeating)",
+    "brand": "Trane",
+    "brandSlug": "trane",
+    "productSlug": "s9v2-two-stage-furnace",
+    "productName": "S9V2 Two-Stage & S8X1 Gas Furnaces",
+    "alsoAppliesTo": [
+      "American Standard",
+      "RunTru"
+    ],
+    "category": "Gas Furnace",
+    "severity": "moderate",
+    "severityLabel": "Moderate \u2014 Venting / Pressure Switch Lockout",
+    "safeToStay": "Yes, provided there is no exhaust or gas odor indoors. The furnace halted ignition because combustion airflow was not verified.",
+    "diyFeasibility": "Moderate (Clearing outdoor PVC exhaust pipes and checking condensate drain lines are safe DIY checks).",
+    "diyPartCost": "$0 \u2013 $70 USD",
+    "proRepairCost": "$210 \u2013 $520 USD",
+    "manualCitation": "Trane S9V2 / American Standard Gold S9V2 Installer's Guide \u2014 Section: Integrated Furnace Control (IFC) Diagnostic Flash Codes",
+    "lastVerified": "2026-12-10",
+    "summary": "On Trane and American Standard gas furnaces, 3 red flashes on the Integrated Furnace Control (IFC) board indicate a pressure switch error\u2014either the switch failed to close after the draft inducer started, or the switch contacts were detected stuck closed before the inducer energized.",
+    "symptoms": [
+      "Red LED on the control board blinks 3 times, pauses 3 seconds, and repeats.",
+      "Draft inducer fan runs continuously without the igniter glowing.",
+      "House cools down while thermostat still displays 'Heat On'."
+    ],
+    "safeChecks": [
+      {
+        "step": "Clear Exterior PVC Vent Terminations",
+        "detail": "Check the white PVC intake and exhaust pipes outside your home for snow, ice, leaves, or debris."
+      },
+      {
+        "step": "Inspect Condensate Drain Hose & Trap",
+        "detail": "Turn off the 120V furnace switch. Check that the clear/black condensate drain tubing leaving the furnace is not kinked or clogged with algae, which causes water to back up into the inducer housing."
+      }
+    ],
+    "proDiagnostics": [
+      {
+        "test": "Pressure Switch Vacuum & Contact Resistance Test",
+        "detail": "Technician checks vacuum in inches W.C. with a manometer and tests ohmic resistance across the pressure switch spade terminals (<0.5 ohms when closed)."
+      }
+    ],
+    "oemParts": [
+      {
+        "partName": "Trane OEM Dual/Single Pressure Switch",
+        "partNumber": "SWT03382 / SWT03208 (Model-specific)",
+        "partCost": "$45 \u2013 $85",
+        "proInstalledCost": "$230 \u2013 $410",
+        "notes": "Verify two-stage low/high pressure ratings on OEM sticker."
+      }
+    ],
+    "scamWarning": "Confirm the technician measures actual vacuum pressure with a manometer rather than blindly swapping parts.",
+    "faqs": [
+      {
+        "q": "Are Trane and American Standard 3-flash codes identical?",
+        "a": "Yes. Trane and American Standard furnaces are built on the exact same manufacturing lines and share identical control boards, flash codes, and OEM part numbers."
+      }
+    ]
+  },
+  {
     "slug": "google-nest-thermostat-error-e74",
     "title": "Google Nest Thermostat Error E74: No Power to Rh Wire (Exact Fix Guide)",
     "code": "E74",
     "ledPattern": "Red Blinking Status LED + E74 Wiring Alert",
     "brand": "Google Nest",
+    "brandSlug": "google-nest",
+    "productSlug": "nest-learning-thermostat-3rd-4th-gen",
+    "productName": "Nest Learning Thermostat (3rd & 4th Gen) & Nest E",
     "alsoAppliesTo": [
       "Nest Learning Thermostat (3rd & 4th Gen)",
       "Nest Thermostat E (E104)"
@@ -177,6 +316,9 @@
     "code": "4 FLASHES",
     "ledPattern": "4 Red/Blue Flashes Every 3 Seconds (Status LED)",
     "brand": "Rheem",
+    "brandSlug": "rheem",
+    "productSlug": "rheem-performance-platinum-gas-water-heater",
+    "productName": "Performance & Performance Plus Gas Water Heaters",
     "alsoAppliesTo": [
       "Ruud",
       "Richmond"
@@ -255,6 +397,9 @@
     "code": "AUX HEAT ALERT",
     "ledPattern": "On-Screen Warning Banner + High Electric Bill Spike",
     "brand": "Ecobee",
+    "brandSlug": "ecobee",
+    "productSlug": "ecobee-smart-thermostat-premium",
+    "productName": "Smart Thermostat Premium, Enhanced & Ecobee3 Lite",
     "alsoAppliesTo": [
       "Ecobee Smart Thermostat Premium",
       "Ecobee Enhanced",
@@ -338,6 +483,9 @@
     "code": "DC RESISTANCE LOW",
     "ledPattern": "Solid Red LED on IQ Microinverter + Enlighten App Alert",
     "brand": "Enphase",
+    "brandSlug": "enphase",
+    "productSlug": "enphase-iq8-iq7-microinverters",
+    "productName": "IQ8+ / IQ8M / IQ7+ Solar Microinverters",
     "alsoAppliesTo": [
       "IQ7",
       "IQ7+",

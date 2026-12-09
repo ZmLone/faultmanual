@@ -19,28 +19,28 @@
   "editorialStandards": {
     "lastAuditDate": "2026-12-10",
     "verificationRule": "Every fault code, LED blink pattern, terminal voltage, and OEM part number is cross-checked against published manufacturer installation and service manuals.",
-    "safetyNotice": "High-voltage electrical circuits (120V/240V), natural gas valves, and pressurized refrigerant lines pose severe injury or fire hazards. Only perform homeowner checks explicitly marked safe."
+    "safetyNotice": "High-voltage electrical circuits (120V/240V/600V), natural gas valves, and pressurized refrigerant lines pose severe injury or fire hazards. Only perform homeowner checks explicitly marked safe."
   },
   "navigation": [
+    {
+      "label": "Manufacturers & Brands",
+      "href": "/brands/"
+    },
+    {
+      "label": "Product Lineups",
+      "href": "/products/"
+    },
     {
       "label": "Fault Directory",
       "href": "/guides/"
     },
     {
-      "label": "Brands & Systems",
-      "href": "/brands/"
+      "label": "Symptoms",
+      "href": "/symptoms/"
     },
     {
-      "label": "Editorial Standards",
-      "href": "/editorial-policy/"
-    },
-    {
-      "label": "About",
-      "href": "/about/"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/"
+      "label": "LED Blink Counter",
+      "href": "/tools/blink-decoder/"
     }
   ]
 }

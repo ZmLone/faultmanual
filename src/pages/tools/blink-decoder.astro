@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.json';
+import guides from '../../data/guides.json';
+---
+
+<BaseLayout
+  title={`Interactive Furnace & Water Heater LED Blink Counter — ${site.brandName}`}
+  description="Standing in front of a blinking furnace or water heater status light? Tap in sync with the short and long LED flashes to decode the exact OEM fault code."
+>
+  <div class="container">
+    <div class="spec-panel" style="padding:2rem;margin-bottom:2rem;">
+      <span class="badge badge-code">FIELD INSTRUMENT // LIVE LED BLINK DECODER</span>
+      <h1 style="font-size:2.1rem;margin:0.45rem 0 0.65rem;">Interactive LED Blink Counter &amp; Code Translator</h1>
+      <p style="color:var(--ink-secondary);max-width:820px;margin:0 0 1.5rem;">
+        Select your equipment brand family below, then tap the buttons in sync with the blinking LED viewed through your furnace or water heater sight glass to match the verified OEM diagnostic sheet.
+      </p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;align-items:start;">
+        <div style="background:var(--bg-subtle);border:1.5px solid var(--ink-primary);padding:1.25rem;border-radius:6px;">
+          <label class="mono-tag" style="display:block;margin-bottom:0.4rem;">1. SELECT BRAND FAMILY</label>
+          <select id="blink-brand" class="input-field" style="margin-bottom:1rem;">
+            <option value="carrier">Carrier / Bryant / Payne (Short + Long Flashes)</option>
+            <option value="trane">Trane / American Standard (Red Flash Count)</option>
+            <option value="rheem">Rheem / Ruud / Richmond Water Heater (Flash Count)</option>
+          </select>
+
+          <div id="two-digit-controls">
+            <div class="mono-tag" style="margin-bottom:0.5rem;">2. TAP IN SYNC WITH AMBER LED:</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.85rem;">
+              <button type="button" id="btn-short" class="btn btn-amber" style="padding:1rem;font-size:0.95rem;">
+                +1 SHORT Flash<br /><span id="count-short" style="font-family:var(--font-mono);font-size:1.35rem;">0</span>
+              </button>
+              <button type="button" id="btn-long" class="btn btn-primary" style="padding:1rem;font-size:0.95rem;">
+                +1 LONG Flash<br /><span id="count-long" style="font-family:var(--font-mono);font-size:1.35rem;">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="single-digit-controls" style="display:none;">
+            <div class="mono-tag" style="margin-bottom:0.5rem;">2. TAP EACH TIME LED FLASHES BETWEEN 3-SEC PAUSES:</div>
+            <button type="button" id="btn-single" class="btn btn-amber" style="width:100%;padding:1.1rem;font-size:1rem;margin-bottom:0.85rem;">
+              +1 LED FLASH (<span id="count-single" style="font-family:var(--font-mono);font-size:1.35rem;">0</span>)
+            </button>
+          </div>
+
+          <button type="button" id="btn-reset-blink" class="btn btn-outline" style="width:100%;">Reset Counter</button>
+        </div>
+
+        <div id="blink-match-panel" class="spec-panel" style="padding:1.5rem;background:var(--bg-paper);">
+          <div class="mono-tag" style="color:var(--ink-muted);margin-bottom:0.35rem;">DECODED OEM RESULT</div>
+          <div id="blink-code-readout" style="font-family:var(--font-mono);font-size:1.85rem;font-weight:700;color:var(--amber-ink);margin-bottom:0.5rem;">
+            WAITING FOR INPUT...
+          </div>
+          <div id="blink-match-details" style="font-size:0.95rem;color:var(--ink-secondary);">
+            Tap the flash buttons on the left to identify your exact fault code and open the verified OEM repair guide.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ guides }}>
+    let sCount = 0;
+    let lCount = 0;
+    let singleCount = 0;
+
+    const brandSel = document.getElementById('blink-brand');
+    const twoDigitBox = document.getElementById('two-digit-controls');
+    const singleDigitBox = document.getElementById('single-digit-controls');
+    const readout = document.getElementById('blink-code-readout');
+    const details = document.getElementById('blink-match-details');
+
+    function updateDisplay() {
+      const brand = brandSel.value;
+      document.getElementById('count-short').textContent = sCount;
+      document.getElementById('count-long').textContent = lCount;
+      document.getElementById('count-single').textContent = singleCount;
+
+      let targetCode = '';
+      if (brand === 'carrier') {
+        if (sCount === 0 && lCount === 0) {
+          readout.textContent = 'WAITING FOR INPUT...';
+          details.innerHTML = 'Count the rapid short flashes first, then the slower long flashes.';
+          return;
+        }
+        targetCode = `CODE ${sCount}${lCount}`;
+      } else {
+        if (singleCount === 0) {
+          readout.textContent = 'WAITING FOR INPUT...';
+          details.innerHTML = 'Tap once per flash after the 3-second pause.';
+          return;
+        }
+        targetCode = `${singleCount} FLASHES`;
+      }
+
+      readout.textContent = `${brand.toUpperCase()} — ${targetCode}`;
+      const match = guides.find(g => g.brandSlug === brand && g.code === targetCode);
+
+      if (match) {
+        details.innerHTML = `
+          <div style="font-weight:700;font-size:1.1rem;color:var(--ink-primary);margin-bottom:0.4rem;">${match.title}</div>
+          <p style="margin:0 0 0.85rem;">${match.summary}</p>
+          <div style="margin-bottom:0.9rem;"><strong>DIY Part:</strong> ${match.diyPartCost} • <strong>Pro Avg:</strong> ${match.proRepairCost}</div>
+          <a href="/guides/${match.slug}/" class="btn btn-primary">Open Verified Diagnostic Sheet &rarr;</a>
+        `;
+      } else {
+        details.innerHTML = `Detected <strong>${targetCode}</strong> for ${brand.toUpperCase()}. Browse our <a href="/brands/${brand}/" style="text-decoration:underline;font-weight:700;">${brand.toUpperCase()} Manufacturer Hub</a> for all documented codes.`;
+      }
+    }
+
+    brandSel.addEventListener('change', () => {
+      sCount = 0; lCount = 0; singleCount = 0;
+      if (brandSel.value === 'carrier') {
+        twoDigitBox.style.display = 'block';
+        singleDigitBox.style.display = 'none';
+      } else {
+        twoDigitBox.style.display = 'none';
+        singleDigitBox.style.display = 'block';
+      }
+      updateDisplay();
+    });
+
+    document.getElementById('btn-short').addEventListener('click', () => { sCount++; updateDisplay(); });
+    document.getElementById('btn-long').addEventListener('click', () => { lCount++; updateDisplay(); });
+    document.getElementById('btn-single').addEventListener('click', () => { singleCount++; updateDisplay(); });
+    document.getElementById('btn-reset-blink').addEventListener('click', () => {
+      sCount = 0; lCount = 0; singleCount = 0;
+      updateDisplay();
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.json';
+import taxonomy from '../../data/taxonomy.json';
+---
+
+<BaseLayout
+  title={`Product Lineups & Equipment Model Series — ${site.brandName}`}
+  description="Browse HVAC furnaces, heat pumps, gas water heaters, smart thermostats, and solar microinverters by exact model series and OEM service manual."
+>
+  <div class="container">
+    <span class="mono-tag" style="color:var(--amber-ink);">TIER 2 // PRODUCT LINEUPS &amp; MODEL SERIES</span>
+    <h1 style="font-size:2.2rem;margin:0.25rem 0 0.65rem;">Equipment Product Lineups &amp; Model Series</h1>
+    <p style="color:var(--ink-secondary);max-width:820px;margin:0 0 2rem;">
+      Select your specific furnace, heat pump, water heater, smart thermostat, or solar microinverter series to view its diagnostic interface, OEM manual reference, and associated fault codes.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:1.35rem;">
+      {taxonomy.brands.flatMap((brand) =>
+        brand.products.map((prod) => (
+          <a href={`/products/${prod.slug}/`} class="spec-panel" style="padding:1.35rem;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                <span class="badge badge-code">{brand.name}</span>
+                <span class="mono-tag" style="color:var(--amber-ink);">{prod.category}</span>
+              </div>
+              <h2 style="font-size:1.2rem;margin:0 0 0.45rem;">{prod.name}</h2>
+              <div style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:0.85rem;">
+                <strong>Model Series:</strong> <code>{prod.modelSeries}</code><br />
+                <strong>Diagnostic Display:</strong> {prod.diagnosticInterface}<br />
+                <strong>OEM Manual:</strong> {prod.manualRef}
+              </div>
+            </div>
+            <div style="border-top:1px solid var(--border-grid);padding-top:0.75rem;display:flex;justify-content:space-between;align-items:center;">
+              <span class="mono-tag" style="font-size:0.72rem;">CODES: {prod.commonCodes.join(', ')}</span>
+              <span class="mono-tag" style="font-weight:700;">OPEN &rarr;</span>
+            </div>
+          </a>
+        ))
+      )}
+    </div>
+  </div>
+</BaseLayout>

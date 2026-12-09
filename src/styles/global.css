@@ -1,15 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg-paper: #F7F6F2;
+  --bg-paper: #F6F5F0;
   --bg-card: #FFFFFF;
-  --bg-subtle: #EFECE6;
-  --bg-dark: #121518;
-  --ink-primary: #14171A;
-  --ink-secondary: #434B54;
-  --ink-muted: #68737E;
-  --border-grid: #DCD8CE;
-  --border-strong: #B9B3A6;
+  --bg-subtle: #ECE9E1;
+  --bg-dark: #111417;
+  --bg-dark-elevated: #1B2026;
+  --ink-primary: #121518;
+  --ink-secondary: #3E4650;
+  --ink-muted: #626D78;
+  --border-grid: #D8D3C8;
+  --border-strong: #B2AC9E;
   --amber-accent: #D97706;
   --amber-bg: #FEF3C7;
   --amber-ink: #92400E;
@@ -40,9 +41,9 @@ html {
 body {
   margin: 0;
   background-image:
-    linear-gradient(to right, rgba(220, 216, 206, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(220, 216, 206, 0.35) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(to right, rgba(216, 211, 200, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(216, 211, 200, 0.32) 1px, transparent 1px);
+  background-size: 36px 36px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -53,11 +54,18 @@ a {
   text-decoration: none;
 }
 
+/* Wide Full-Bleed Container (1480px max width with comfortable edge gutters) */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1480px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
 }
 
 /* Safety & Brand Top Strip */
@@ -85,7 +93,7 @@ a {
   text-transform: uppercase;
 }
 
-/* Header */
+/* Header & Hierarchy Bar */
 .site-header {
   background: var(--bg-card);
   border-bottom: 2px solid var(--ink-primary);
@@ -107,7 +115,7 @@ a {
   align-items: center;
   gap: 0.7rem;
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   letter-spacing: -0.02em;
 }
 
@@ -125,13 +133,54 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.4rem;
+  gap: 1.35rem;
   font-size: 0.92rem;
   font-weight: 600;
 }
 
+.nav-links a {
+  padding: 0.35rem 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+
 .nav-links a:hover {
   color: var(--amber-accent);
+  border-bottom-color: var(--amber-accent);
+}
+
+/* Sub-navigation Hierarchy Ribbon */
+.taxonomy-ribbon {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 0.5rem 0;
+  font-size: 0.82rem;
+}
+
+.taxonomy-ribbon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  padding: 0.22rem 0.65rem;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.pill-link:hover {
+  border-color: var(--ink-primary);
+  background: var(--ink-primary);
+  color: #FFF;
 }
 
 /* Technical Cards & Panels */
@@ -145,11 +194,12 @@ a {
 .panel-header {
   background: var(--bg-subtle);
   border-bottom: 1.5px solid var(--ink-primary);
-  padding: 0.65rem 1.1rem;
+  padding: 0.65rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 /* Badges */
@@ -227,6 +277,10 @@ a {
   color: var(--ink-primary);
 }
 
+.btn-outline:hover {
+  background: var(--bg-subtle);
+}
+
 .input-field {
   width: 100%;
   padding: 0.72rem 0.95rem;
@@ -241,6 +295,30 @@ a {
 .input-field:focus {
   outline: 2px solid var(--amber-accent);
   outline-offset: 1px;
+}
+
+/* Wide Two-Column Guide Layout with Sticky Engineering Rail */
+.guide-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.guide-rail {
+  position: sticky;
+  top: 86px;
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (max-width: 1080px) {
+  .guide-workspace {
+    grid-template-columns: 1fr;
+  }
+  .guide-rail {
+    position: static;
+  }
 }
 
 /* Tables */
@@ -278,7 +356,7 @@ a {
   border-bottom: none;
 }
 
-/* Zero-CLS AdSense Container (Hidden cleanly until Publisher ID is activated in /admin) */
+/* Zero-CLS AdSense Container */
 .ad-unit-frame {
   margin: 1.75rem 0;
   border: 1px dashed var(--border-strong);
@@ -314,7 +392,7 @@ a {
 .footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 2rem;
+  gap: 2.5rem;
 }
 
 .footer-heading {
@@ -340,7 +418,7 @@ a {
   text-decoration: underline;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }

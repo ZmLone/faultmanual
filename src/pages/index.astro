@@ -2,10 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import site from '../data/site.json';
+import taxonomy from '../data/taxonomy.json';
 import guides from '../data/guides.json';
 
-const brands = [...new Set(guides.map((g) => g.brand))];
-const categories = [...new Set(guides.map((g) => g.category))];
+const totalProducts = taxonomy.brands.reduce((sum, b) => sum + b.products.length, 0);
 
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -21,129 +21,183 @@ const websiteSchema = {
 ---
 
 <BaseLayout
-  title={`${site.brandName} — OEM HVAC, Heat Pump, Water Heater & Solar Fault Code Encyclopedia`}
-  description="Decode blinking furnace LEDs, thermostat error codes, water heater flashes, and solar inverter faults using verified OEM service manuals and transparent US repair cost benchmarks."
+  title={`${site.brandName} — Structured OEM HVAC, Heat Pump, Water Heater & Solar Fault Encyclopedia`}
+  description="Browse home system fault codes organized cleanly by Manufacturer, Sister Brand, Product Series, Model Number, and Symptom—with verified OEM part numbers and fair US repair cost ranges."
   schemas={[websiteSchema]}
 >
   <div class="container">
-    <!-- Hero Engineering Console -->
-    <section class="spec-panel" style="padding: 2rem; margin-bottom: 2.25rem;">
+    <section class="spec-panel" style="padding: 2rem 2.25rem; margin-bottom: 2rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
-        <span class="badge badge-code">FIELD REFERENCE // VERIFIED OEM DATA</span>
-        <span class="mono-tag" style="color:var(--emerald-ink);">100% MANUAL-CITED • ZERO LEAD-GEN SPAM</span>
+        <span class="badge badge-code">STRUCTURED OEM FIELD DIRECTORY // 4-TIER TAXONOMY</span>
+        <span class="mono-tag" style="color:var(--emerald-ink);">
+          {taxonomy.brands.length} MANUFACTURERS • {totalProducts} PRODUCT LINEUPS • {guides.length} VERIFIED CODES
+        </span>
       </div>
 
-      <h1 style="font-size: clamp(1.75rem, 3.5vw, 2.65rem); line-height: 1.15; margin: 0 0 0.9rem; letter-spacing: -0.025em;">
-        Decode Home System Faults Before You Call a Technician.
-      </h1>
-      <p style="font-size: 1.05rem; color: var(--ink-secondary); max-width: 760px; margin: 0 0 1.5rem;">
-        Every fault code, LED blink pattern, OEM replacement part number, and US repair cost range on {site.brandName} is cross-verified against official manufacturer service manuals—separating safe homeowner checks from licensed technician territory.
-      </p>
-
-      <!-- Live Interactive Code / Symptom Decoder -->
-      <div style="background: var(--bg-subtle); border: 1.5px solid var(--ink-primary); border-radius: var(--radius-sm); padding: 1.15rem;">
-        <label for="quick-decoder" class="mono-tag" style="display:block;margin-bottom:0.5rem;">
-          INSTANT FAULT CODE, LED BLINK OR BRAND LOOKUP:
-        </label>
-        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-          <input
-            id="quick-decoder"
-            type="search"
-            class="input-field"
-            style="flex: 1; min-width: 240px;"
-            placeholder="Type code or brand (e.g., Code 33, E74, 4 flashes, Carrier, Nest, Rheem, Ecobee, Enphase)..."
-          />
-          <select id="brand-filter" class="input-field" style="width: auto; min-width: 180px;">
-            <option value="">All Manufacturers</option>
-            {brands.map((b) => (
-              <option value={b.toLowerCase()}>{b}</option>
-            ))}
-          </select>
+      <div style="display:grid;grid-template-columns:minmax(0, 1.3fr) minmax(0, 1fr);gap:2rem;align-items:center;">
+        <div>
+          <h1 style="font-size: clamp(1.85rem, 3.2vw, 2.75rem); line-height: 1.14; margin: 0 0 0.85rem; letter-spacing: -0.025em;">
+            Every Brand, Product Series &amp; Fault Code — Organized Like an OEM Service Manual.
+          </h1>
+          <p style="font-size: 1.03rem; color: var(--ink-secondary); margin: 0 0 1.25rem;">
+            Navigate cleanly from <strong>Manufacturer &amp; Sister Brands</strong> &rarr; <strong>Specific Product Lineup</strong> &rarr; <strong>Fault Code or LED Blink Pattern</strong> &rarr; <strong>Verified OEM Part &amp; US Repair Cost</strong>.
+          </p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="/brands/" class="btn btn-primary">Explore by Manufacturer &rarr;</a>
+            <a href="/tools/blink-decoder/" class="btn btn-amber">Interactive LED Blink Counter</a>
+            <a href="/symptoms/" class="btn btn-outline">Troubleshoot by Symptom</a>
+          </div>
         </div>
-        <div id="decoder-results" style="margin-top: 1rem; display: grid; gap: 0.75rem;"></div>
+
+        <div style="background: var(--bg-subtle); border: 1.5px solid var(--ink-primary); border-radius: var(--radius-md); padding: 1.25rem;">
+          <label for="quick-decoder" class="mono-tag" style="display:block;margin-bottom:0.5rem;">
+            INSTANT LOOKUP (CODE, MODEL #, BLINK PATTERN, OR BRAND):
+          </label>
+          <div style="display:grid;gap:0.65rem;">
+            <input
+              id="quick-decoder"
+              type="search"
+              class="input-field"
+              placeholder="e.g., Code 33, 59MN7, E74, 4 flashes, Bryant, Nest, Enphase..."
+            />
+            <select id="brand-filter" class="input-field">
+              <option value="">All Manufacturers &amp; Sister Brands</option>
+              {taxonomy.brands.map((b) => (
+                <option value={b.slug}>{b.name} ({b.sisterBrands.join(', ')})</option>
+              ))}
+            </select>
+          </div>
+          <div id="decoder-results" style="margin-top: 0.85rem; display: grid; gap: 0.6rem;"></div>
+        </div>
       </div>
     </section>
 
     <AdSlot slotKey="topLeaderboard" />
 
-    <!-- Trust Pillars -->
-    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-bottom:2.5rem;">
-      <div class="spec-panel" style="padding:1.25rem;">
-        <div class="mono-tag" style="color:var(--emerald-ink);margin-bottom:0.4rem;">01 // SPLIT-TRACK SAFETY</div>
-        <h2 style="font-size:1.1rem;margin:0 0 0.4rem;">Safe DIY vs. Licensed Pro</h2>
-        <p style="font-size:0.9rem;color:var(--ink-secondary);margin:0;">
-          We clearly separate zero-risk homeowner fixes (filters, float switches, breakers, thresholds) from high-voltage or gas-valve procedures.
-        </p>
+    <!-- TIER 1 & TIER 2 -->
+    <section style="margin-bottom: 2.75rem;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
+        <div>
+          <span class="mono-tag" style="color:var(--amber-ink);">TIER 1 &rarr; TIER 2 ARCHITECTURE</span>
+          <h2 style="font-size:1.7rem;margin:0.2rem 0 0;">Manufacturers, Sister Brands &amp; Product Lineups</h2>
+        </div>
+        <a href="/brands/" class="btn btn-outline">View Complete Brand &amp; Product Tree &rarr;</a>
       </div>
 
-      <div class="spec-panel" style="padding:1.25rem;">
-        <div class="mono-tag" style="color:var(--amber-ink);margin-bottom:0.4rem;">02 // ANTI-OVERCHARGE BENCHMARKS</div>
-        <h2 style="font-size:1.1rem;margin:0 0 0.4rem;">Exact OEM Part & Labor Costs</h2>
-        <p style="font-size:0.9rem;color:var(--ink-secondary);margin:0;">
-          See genuine OEM part numbers, retail part prices, and realistic US contractor totals before approving a repair quote.
-        </p>
-      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:1.35rem;">
+        {taxonomy.brands.map((brand) => {
+          const brandGuides = guides.filter((g) => g.brandSlug === brand.slug);
+          return (
+            <div class="spec-panel" style="display:flex;flex-direction:column;">
+              <div class="panel-header">
+                <div>
+                  <span style="font-weight:800;font-size:1.15rem;">{brand.name}</span>
+                  <span class="mono-tag" style="color:var(--ink-muted);margin-left:0.5rem;">({brand.parentGroup})</span>
+                </div>
+                <span class="badge badge-code">{brandGuides.length} CODES</span>
+              </div>
 
-      <div class="spec-panel" style="padding:1.25rem;">
-        <div class="mono-tag" style="color:var(--ink-primary);margin-bottom:0.4rem;">03 // PRIMARY SOURCE CITATIONS</div>
-        <h2 style="font-size:1.1rem;margin:0 0 0.4rem;">Manufacturer Manual Verified</h2>
-        <p style="font-size:0.9rem;color:var(--ink-secondary);margin:0;">
-          Every guide cites the exact OEM installation and service manual section—never unverified forum guesses.
-        </p>
+              <div style="padding:1.25rem;flex:1;display:flex;flex-direction:column;gap:0.95rem;">
+                <div style="font-size:0.84rem;background:var(--bg-subtle);padding:0.55rem 0.75rem;border-radius:4px;">
+                  <strong>Sister / Shared-Board Brands:</strong> {brand.sisterBrands.join(' • ')}<br />
+                  <strong>Diagnostic Signal Format:</strong> <span style="color:var(--amber-ink);font-weight:600;">{brand.ledStyle}</span>
+                </div>
+
+                <div>
+                  <div class="mono-tag" style="color:var(--ink-muted);margin-bottom:0.45rem;">COVERED PRODUCT LINEUPS &amp; SERIES:</div>
+                  <div style="display:grid;gap:0.5rem;">
+                    {brand.products.map((prod) => (
+                      <a href={`/products/${prod.slug}/`} style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:0.6rem 0.8rem;background:var(--bg-paper);border:1px solid var(--border-strong);border-radius:4px;">
+                        <div>
+                          <div style="font-weight:700;font-size:0.92rem;">{prod.name}</div>
+                          <div class="mono-tag" style="font-size:0.7rem;color:var(--ink-muted);">SERIES: {prod.modelSeries}</div>
+                        </div>
+                        <span class="mono-tag" style="color:var(--amber-ink);">SPECS &rarr;</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div style="margin-top:auto;padding-top:0.5rem;display:flex;justify-content:space-between;align-items:center;">
+                  <a href={`/brands/${brand.slug}/`} class="btn btn-primary" style="width:100%;">
+                    Open {brand.name} Master Hub &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
 
-    <!-- Verified Fault Guides Index -->
-    <section style="margin-bottom: 2.5rem;">
+    <!-- TIER 3 -->
+    <section class="spec-panel" style="padding:1.75rem;margin-bottom:2.75rem;">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
         <div>
-          <span class="mono-tag" style="color:var(--ink-muted);">VERIFIED DIAGNOSTIC INDEX</span>
-          <h2 style="font-size:1.6rem;margin:0.2rem 0 0;">Latest OEM-Audited Fault Manuals</h2>
+          <span class="mono-tag" style="color:var(--crimson-ink);">TIER 3 // SYMPTOM-BASED TRIAGE</span>
+          <h2 style="font-size:1.55rem;margin:0.2rem 0 0;">Don't See an Error Code? Start With What Your System Is Doing</h2>
         </div>
-        <a href="/guides/" class="btn btn-outline">View Complete Directory ({guides.length}) &rarr;</a>
+        <a href="/symptoms/" class="btn btn-outline">All Field Symptoms &rarr;</a>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem;">
+        {taxonomy.symptoms.map((sym) => (
+          <a href={`/symptoms/#${sym.slug}`} style="padding:1rem;background:var(--bg-paper);border:1.5px solid var(--border-strong);border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+                <span class="mono-tag" style="color:var(--amber-ink);">{sym.systemType}</span>
+                <span class="mono-tag" style="color:var(--ink-muted);">{sym.urgency}</span>
+              </div>
+              <h3 style="font-size:1rem;margin:0 0 0.45rem;">{sym.title}</h3>
+              <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0 0 0.75rem;">{sym.description}</p>
+            </div>
+            <div class="mono-tag" style="color:var(--ink-primary);">
+              LINKED CODES: {sym.relatedCodes.join(', ')} &rarr;
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- TIER 4 -->
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
+        <div>
+          <span class="mono-tag" style="color:var(--emerald-ink);">TIER 4 // OEM FAULT SHEETS &amp; PART BENCHMARKS</span>
+          <h2 style="font-size:1.6rem;margin:0.2rem 0 0;">Latest Verified Diagnostic Manuals</h2>
+        </div>
+        <a href="/guides/" class="btn btn-primary">Search All {guides.length} Fault Codes &rarr;</a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:1.25rem;">
         {guides.map((guide) => (
           <article class="spec-panel" style="display:flex;flex-direction:column;">
             <div class="panel-header">
               <span class="badge badge-code">{guide.brand} // {guide.code}</span>
               <span class={`badge badge-${guide.severity}`}>{guide.severity}</span>
             </div>
-            <div style="padding:1.2rem;flex:1;display:flex;flex-direction:column;">
-              <div class="mono-tag" style="color:var(--ink-muted);margin-bottom:0.35rem;">{guide.category} • {guide.ledPattern}</div>
-              <h3 style="font-size:1.12rem;line-height:1.35;margin:0 0 0.65rem;">
+            <div style="padding:1.25rem;flex:1;display:flex;flex-direction:column;">
+              <div class="mono-tag" style="color:var(--ink-muted);margin-bottom:0.35rem;">
+                {guide.category} • {guide.ledPattern}
+              </div>
+              <h3 style="font-size:1.12rem;line-height:1.35;margin:0 0 0.55rem;">
                 <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
               </h3>
+              <div style="font-size:0.82rem;color:var(--ink-secondary);margin-bottom:0.7rem;">
+                <strong>Product Series:</strong> {guide.productName}
+              </div>
               <p style="font-size:0.9rem;color:var(--ink-secondary);margin:0 0 1.1rem;flex:1;">
-                {guide.summary.slice(0, 155)}...
+                {guide.summary.slice(0, 150)}...
               </p>
-              <div style="background:var(--bg-subtle);padding:0.65rem 0.8rem;border-radius:var(--radius-sm);font-size:0.82rem;display:flex;justify-content:space-between;margin-bottom:0.9rem;">
+              <div style="background:var(--bg-subtle);padding:0.65rem 0.85rem;border-radius:var(--radius-sm);font-size:0.82rem;display:flex;justify-content:space-between;margin-bottom:0.9rem;">
                 <span><strong>DIY Part:</strong> {guide.diyPartCost}</span>
                 <span><strong>Pro Avg:</strong> {guide.proRepairCost}</span>
               </div>
               <a href={`/guides/${guide.slug}/`} class="btn btn-primary" style="width:100%;">
-                Open Diagnostic Sheet &rarr;
+                Open Full Diagnostic Sheet &rarr;
               </a>
             </div>
           </article>
-        ))}
-      </div>
-    </section>
-
-    <!-- System Categories -->
-    <section class="spec-panel" style="padding:1.5rem;">
-      <h2 style="font-size:1.25rem;margin:0 0 1rem;">Browse by Equipment Category</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-        {categories.map((cat) => (
-          <a href={`/guides/?category=${encodeURIComponent(cat)}`} class="btn btn-outline">
-            {cat}
-          </a>
-        ))}
-        {brands.map((brand) => (
-          <a href={`/brands/#${brand.toLowerCase().replace(/\s+/g, '-')}`} class="btn btn-outline">
-            {brand} Manuals
-          </a>
         ))}
       </div>
     </section>
@@ -156,32 +210,32 @@ const websiteSchema = {
 
     function renderResults() {
       const q = (input.value || '').trim().toLowerCase();
-      const brand = (brandSelect.value || '').trim().toLowerCase();
+      const brandSlug = (brandSelect.value || '').trim().toLowerCase();
 
-      if (!q && !brand) {
+      if (!q && !brandSlug) {
         resultsBox.innerHTML = '';
         return;
       }
 
       const matches = guides.filter((g) => {
-        const matchBrand = !brand || g.brand.toLowerCase() === brand || g.alsoAppliesTo.some(b => b.toLowerCase() === brand);
-        const haystack = `${g.title} ${g.code} ${g.ledPattern} ${g.brand} ${g.category} ${g.summary}`.toLowerCase();
+        const matchBrand = !brandSlug || g.brandSlug === brandSlug;
+        const haystack = `${g.title} ${g.code} ${g.ledPattern} ${g.brand} ${g.alsoAppliesTo.join(' ')} ${g.productName} ${g.category} ${g.summary}`.toLowerCase();
         const matchQuery = !q || haystack.includes(q);
         return matchBrand && matchQuery;
       });
 
       if (matches.length === 0) {
-        resultsBox.innerHTML = `<div style="padding:0.85rem;background:#FFF;border:1px solid var(--border-strong);border-radius:4px;font-size:0.9rem;">No exact fault code match yet. Try searching by brand name or check our <a href="/guides/" style="text-decoration:underline;font-weight:700;">full fault directory</a>.</div>`;
+        resultsBox.innerHTML = `<div style="padding:0.75rem;background:#FFF;border:1px solid var(--border-strong);border-radius:4px;font-size:0.86rem;">No exact fault code match yet. Check our <a href="/brands/" style="text-decoration:underline;font-weight:700;">Manufacturer Hubs</a> or <a href="/tools/blink-decoder/" style="text-decoration:underline;font-weight:700;">LED Blink Counter</a>.</div>`;
         return;
       }
 
-      resultsBox.innerHTML = matches.map((g) => `
-        <a href="/guides/${g.slug}/" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.85rem 1rem;background:#FFF;border:1.5px solid var(--ink-primary);border-radius:4px;">
+      resultsBox.innerHTML = matches.slice(0, 4).map((g) => `
+        <a href="/guides/${g.slug}/" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:0.7rem 0.85rem;background:#FFF;border:1.5px solid var(--ink-primary);border-radius:4px;">
           <div>
-            <div style="font-family:var(--font-mono);font-size:0.76rem;font-weight:700;color:var(--amber-ink);">${g.brand} • ${g.code} • ${g.ledPattern}</div>
-            <div style="font-weight:700;font-size:0.98rem;">${g.title}</div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--amber-ink);">${g.brand} • ${g.code} • ${g.ledPattern}</div>
+            <div style="font-weight:700;font-size:0.9rem;">${g.title}</div>
           </div>
-          <span style="font-family:var(--font-mono);font-size:0.8rem;font-weight:700;white-space:nowrap;">OPEN &rarr;</span>
+          <span style="font-family:var(--font-mono);font-size:0.76rem;font-weight:700;white-space:nowrap;">OPEN &rarr;</span>
         </a>
       `).join('');
     }

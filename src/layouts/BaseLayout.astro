@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
+import taxonomy from '../data/taxonomy.json';
 
 interface Props {
   title: string;
@@ -81,8 +82,8 @@ const allSchemas = [orgSchema, ...schemas];
   <div class="safety-banner">
     <div class="container safety-banner-inner">
       <span>
-        <strong style="color: var(--amber-accent); font-family: var(--font-mono);">[SAFETY NOTICE]</strong>
-        OEM-Verified Diagnostic Reference. Never open high-voltage panels or gas manifolds without a licensed technician.
+        <strong style="color: var(--amber-accent); font-family: var(--font-mono);">[OEM-VERIFIED REFERENCE]</strong>
+        Hierarchical Field Manual: Manufacturers &rarr; Product Lineups &rarr; Model Series &rarr; Fault Codes &amp; OEM Parts.
       </span>
       <span class="mono-tag" style="color: #9CA3AF;">LAST AUDIT: {site.editorialStandards.lastAuditDate}</span>
     </div>
@@ -101,13 +102,35 @@ const allSchemas = [orgSchema, ...schemas];
         ))}
       </nav>
 
-      <a href="/guides/" class="btn btn-primary" style="padding: 0.45rem 0.85rem; font-size: 0.84rem;">
-        Search Codes
-      </a>
+      <div style="display:flex;gap:0.6rem;align-items:center;">
+        <a href="/tools/blink-decoder/" class="btn btn-amber" style="padding: 0.45rem 0.85rem; font-size: 0.82rem;">
+          LED Blink Counter
+        </a>
+        <a href="/guides/" class="btn btn-primary" style="padding: 0.45rem 0.85rem; font-size: 0.82rem;">
+          All Codes
+        </a>
+      </div>
+    </div>
+
+    <!-- Brand & Hierarchy Quick-Jump Ribbon -->
+    <div class="taxonomy-ribbon">
+      <div class="container taxonomy-ribbon-inner">
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <span class="mono-tag" style="color:var(--ink-muted);margin-right:0.25rem;">BRAND HUBS:</span>
+          {taxonomy.brands.map((b) => (
+            <a href={`/brands/${b.slug}/`} class="pill-link">
+              {b.name}
+            </a>
+          ))}
+        </div>
+        <a href="/symptoms/" class="mono-tag" style="color:var(--amber-ink);">
+          Troubleshoot by Symptom &rarr;
+        </a>
+      </div>
     </div>
   </header>
 
-  <main style="flex: 1; padding: 2rem 0 3.5rem;">
+  <main style="flex: 1; padding: 2rem 0 3.75rem;">
     <slot />
   </main>
 
@@ -119,8 +142,8 @@ const allSchemas = [orgSchema, ...schemas];
             <span class="brand-badge">FM//SPEC</span>
             <span>{site.brandName}</span>
           </div>
-          <p style="font-size:0.9rem;color:#9CA3AF;max-width:400px;margin:0 0 1rem;">
-            {site.tagline}. Cross-referenced against official manufacturer installation & service manuals to protect homeowners from misdiagnosis and unfair repair quotes.
+          <p style="font-size:0.9rem;color:#9CA3AF;max-width:440px;margin:0 0 1rem;">
+            {site.tagline}. Organized hierarchically by Manufacturer, Sister Brand, Product Series, and OEM Fault Code to protect homeowners from misdiagnosis and unfair repair quotes.
           </p>
           <p class="mono-tag" style="color:#9CA3AF;font-size:0.72rem;">
             {site.editorialStandards.safetyNotice}
@@ -128,38 +151,41 @@ const allSchemas = [orgSchema, ...schemas];
         </div>
 
         <div>
-          <div class="footer-heading">Diagnostics</div>
+          <div class="footer-heading">Equipment Hierarchy</div>
           <ul class="footer-links">
-            <li><a href="/guides/">All Fault Codes</a></li>
-            <li><a href="/brands/">Manufacturers & Systems</a></li>
-            <li><a href="/llms.txt">LLMs.txt Index</a></li>
-            <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            <li><a href="/brands/">Manufacturers &amp; Sister Brands</a></li>
+            <li><a href="/products/">Product Lineups &amp; Models</a></li>
+            <li><a href="/guides/">All Verified Fault Codes</a></li>
+            <li><a href="/symptoms/">Symptom Troubleshooter</a></li>
+            <li><a href="/tools/blink-decoder/">Interactive LED Blink Counter</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-heading">Standards & Trust</div>
+          <div class="footer-heading">Standards &amp; Trust</div>
           <ul class="footer-links">
             <li><a href="/about/">About {site.brandName}</a></li>
-            <li><a href="/editorial-policy/">Editorial & Verification Policy</a></li>
-            <li><a href="/disclaimer/">Safety & Liability Disclaimer</a></li>
+            <li><a href="/editorial-policy/">Editorial &amp; Verification Policy</a></li>
+            <li><a href="/disclaimer/">Safety &amp; Liability Disclaimer</a></li>
             <li><a href="/contact/">Contact Editorial Desk</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-heading">Legal</div>
+          <div class="footer-heading">Machine &amp; Legal</div>
           <ul class="footer-links">
             <li><a href="/privacy-policy/">Privacy Policy</a></li>
             <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/llms.txt">LLMs.txt Index</a></li>
+            <li><a href="/sitemap.xml">XML Sitemap</a></li>
             <li><a href="/admin/">Editorial CMS (/admin)</a></li>
           </ul>
         </div>
       </div>
 
       <div style="border-top:1px solid #2A3036;margin-top:2.25rem;padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:0.82rem;color:#9CA3AF;">
-        <span>&copy; {new Date().getFullYear()} {site.brandName}. All manufacturer names and part numbers belong to their respective OEM owners.</span>
-        <span class="mono-tag">EDITION: 2026.12 // STATIC EDGE</span>
+        <span>&copy; {new Date().getFullYear()} {site.brandName}. All manufacturer names, model numbers, and OEM part numbers belong to their respective owners.</span>
+        <span class="mono-tag">HIERARCHY ENGINE v2.0 // STATIC EDGE</span>
       </div>
     </div>
   </footer>

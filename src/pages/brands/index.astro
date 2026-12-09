@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.json';
+import taxonomy from '../../data/taxonomy.json';
+import guides from '../../data/guides.json';
+---
+
+<BaseLayout
+  title={`Manufacturers, Sister Brands & Product Hierarchy — ${site.brandName}`}
+  description="Complete structured directory of HVAC, heat pump, water heater, smart thermostat, and solar manufacturers, sister brands, product lineups, and verified fault codes."
+>
+  <div class="container">
+    <div style="margin-bottom:2rem;">
+      <span class="mono-tag" style="color:var(--amber-ink);">TIER 1 // MANUFACTURER &amp; PARENT GROUP INDEX</span>
+      <h1 style="font-size:2.25rem;margin:0.25rem 0 0.6rem;">Manufacturers, Sister Brands &amp; Product Lineups</h1>
+      <p style="color:var(--ink-secondary);max-width:860px;margin:0;">
+        Many residential HVAC and water heating brands share identical control boards, LED flash sequences, and OEM replacement parts under different cabinet badges. Select a manufacturer below to see its sister brands, covered product series, and verified fault manuals.
+      </p>
+    </div>
+
+    <div style="display:grid;gap:1.75rem;">
+      {taxonomy.brands.map((brand) => {
+        const brandGuides = guides.filter((g) => g.brandSlug === brand.slug);
+        return (
+          <section class="spec-panel">
+            <div class="panel-header">
+              <div>
+                <h2 style="font-size:1.45rem;margin:0;display:inline;">{brand.name}</h2>
+                <span class="mono-tag" style="color:var(--ink-muted);margin-left:0.65rem;">PARENT: {brand.parentGroup} • HQ: {brand.headquarters}</span>
+              </div>
+              <a href={`/brands/${brand.slug}/`} class="btn btn-primary" style="padding:0.4rem 0.85rem;font-size:0.82rem;">
+                Open {brand.name} Brand Hub &rarr;
+              </a>
+            </div>
+
+            <div style="padding:1.4rem;display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.4fr);gap:1.5rem;">
+              <div>
+                <p style="font-size:0.94rem;color:var(--ink-secondary);margin:0 0 1rem;">{brand.overview}</p>
+                <div style="background:var(--bg-subtle);padding:0.85rem;border-radius:4px;font-size:0.86rem;">
+                  <div style="margin-bottom:0.4rem;"><strong>Sister / Compatible Brands:</strong> {brand.sisterBrands.join(', ')}</div>
+                  <div><strong>Diagnostic Signal Style:</strong> {brand.ledStyle}</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="mono-tag" style="color:var(--ink-muted);margin-bottom:0.55rem;">PRODUCT LINEUPS UNDER {brand.name.toUpperCase()}:</div>
+                <div style="display:grid;gap:0.65rem;margin-bottom:1.1rem;">
+                  {brand.products.map((prod) => (
+                    <a href={`/products/${prod.slug}/`} style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0.9rem;background:var(--bg-paper);border:1.5px solid var(--border-strong);border-radius:4px;">
+                      <div>
+                        <div style="font-weight:700;">{prod.name} <span class="mono-tag" style="color:var(--amber-ink);">[{prod.category}]</span></div>
+                        <div style="font-size:0.82rem;color:var(--ink-secondary);">Models: {prod.modelSeries} • Codes: {prod.commonCodes.join(', ')}</div>
+                      </div>
+                      <span class="mono-tag">VIEW SERIES &rarr;</span>
+                    </a>
+                  ))}
+                </div>
+
+                <div class="mono-tag" style="color:var(--ink-muted);margin-bottom:0.45rem;">VERIFIED FAULT MANUALS ({brandGuides.length}):</div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                  {brandGuides.map((g) => (
+                    <a href={`/guides/${g.slug}/`} class="pill-link">
+                      <strong>{g.code}:</strong> {g.title.split(':')[0]}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,260 @@
+{
+  "brands": [
+    {
+      "slug": "carrier",
+      "name": "Carrier",
+      "parentGroup": "Carrier Global Corporation",
+      "sisterBrands": [
+        "Bryant",
+        "Payne",
+        "ICP (Heil / Tempstar / Comfortmaker)"
+      ],
+      "headquarters": "Palm Beach Gardens, FL, USA",
+      "ledStyle": "Two-Digit Amber LED (Rapid Short Flashes = Tens, Slow Long Flashes = Ones)",
+      "overview": "Carrier residential gas furnaces, air handlers, and heat pumps use an amber diagnostic status LED viewed through the lower blower door sight glass. Sister brands Bryant and Payne share identical control boards, fault codes, and OEM replacement part numbers.",
+      "products": [
+        {
+          "slug": "infinity-98-59mn7-furnace",
+          "name": "Infinity 98 Modulating Gas Furnace",
+          "modelSeries": "59MN7 / 59MN7B",
+          "category": "Gas Furnace",
+          "diagnosticInterface": "Amber Status LED + Infinity Wall Control",
+          "manualRef": "Carrier 59MN7 Installation, Start-Up & Operating Instructions",
+          "commonCodes": [
+            "CODE 33",
+            "CODE 13",
+            "CODE 31",
+            "CODE 34"
+          ]
+        },
+        {
+          "slug": "comfort-80-58sta-furnace",
+          "name": "Comfort 80 Single-Stage Gas Furnace",
+          "modelSeries": "58STA / 58STX / Bryant 310AAV",
+          "category": "Gas Furnace",
+          "diagnosticInterface": "Lower Blower Sight-Glass Amber LED",
+          "manualRef": "Carrier 58STA/STX Service & Maintenance Manual",
+          "commonCodes": [
+            "CODE 33",
+            "CODE 13",
+            "CODE 31",
+            "CODE 21"
+          ]
+        },
+        {
+          "slug": "performance-heat-pump-25hpb",
+          "name": "Performance Series Heat Pump",
+          "modelSeries": "25HPB6 / 25HCE4",
+          "category": "Heat Pump",
+          "diagnosticInterface": "Defrost Control Board Status LED",
+          "manualRef": "Carrier 25HPB Service & Troubleshooting Guide",
+          "commonCodes": [
+            "CODE 33",
+            "AUX HEAT ALERT"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "trane",
+      "name": "Trane",
+      "parentGroup": "Trane Technologies",
+      "sisterBrands": [
+        "American Standard",
+        "RunTru",
+        "Ameristar"
+      ],
+      "headquarters": "Davidson, NC, USA",
+      "ledStyle": "Single-Sequence Red LED Flash Count (Slow Flash = Normal Idle, Fast Flash = Call for Heat)",
+      "overview": "Trane and American Standard furnaces and heat pumps share identical Integrated Furnace Control (IFC) boards and defrost modules. Unlike Carrier's short+long flash format, Trane counts uniform red flashes separated by a 3-second pause.",
+      "products": [
+        {
+          "slug": "s9v2-two-stage-furnace",
+          "name": "S9V2 Two-Stage Variable-Speed Furnace",
+          "modelSeries": "S9V2B / S9V2C / American Standard Gold S9V2",
+          "category": "Gas Furnace",
+          "diagnosticInterface": "Red Diagnostic LED + 7-Segment Display",
+          "manualRef": "Trane S9V2 Installer's Guide & Service Facts",
+          "commonCodes": [
+            "3 FLASHES",
+            "4 FLASHES"
+          ]
+        },
+        {
+          "slug": "xr15-heat-pump",
+          "name": "XR15 Weathertron Heat Pump",
+          "modelSeries": "4TWR5 / American Standard Silver 15",
+          "category": "Heat Pump",
+          "diagnosticInterface": "Demand Defrost Control Board LED",
+          "manualRef": "Trane 4TWR5 Service Facts & Defrost Diagnostics",
+          "commonCodes": [
+            "AUX HEAT ALERT"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "google-nest",
+      "name": "Google Nest",
+      "parentGroup": "Google LLC",
+      "sisterBrands": [
+        "Nest Pro"
+      ],
+      "headquarters": "Mountain View, CA, USA",
+      "ledStyle": "On-Screen Wiring Report (E-Codes / N-Codes) + Top Status LED",
+      "overview": "Google Nest smart thermostats continuously monitor 24VAC voltage and current draw across Rh, Rc, C, W, Y, and G terminals. Wiring error codes (such as E73, E74, E103, E104) almost always indicate an upstream HVAC safety switch trip rather than a faulty thermostat.",
+      "products": [
+        {
+          "slug": "nest-learning-thermostat-3rd-4th-gen",
+          "name": "Nest Learning Thermostat (3rd & 4th Gen)",
+          "modelSeries": "T3007ES / T3016US / GA05169",
+          "category": "Smart Thermostat",
+          "diagnosticInterface": "High-Res Display + Technical Info Power Menu",
+          "manualRef": "Google Nest Pro Installation & Wiring Guide",
+          "commonCodes": [
+            "E74"
+          ]
+        },
+        {
+          "slug": "nest-thermostat-e",
+          "name": "Nest Thermostat E",
+          "modelSeries": "T4000ES",
+          "category": "Smart Thermostat",
+          "diagnosticInterface": "Frosted Display (E103/E104 Equivalent Codes)",
+          "manualRef": "Nest Thermostat E Pro Wiring Reference",
+          "commonCodes": [
+            "E74"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ecobee",
+      "name": "Ecobee",
+      "parentGroup": "Generac Power Systems",
+      "sisterBrands": [
+        "Carrier C\u00f4r (Legacy)",
+        "Bryant Housewise (Legacy)"
+      ],
+      "headquarters": "Toronto, ON, Canada",
+      "ledStyle": "On-Screen Alert Banners + Threshold Staging Diagnostics",
+      "overview": "Ecobee thermostats provide deep installer threshold controls for heat pumps, dual-fuel systems, and multi-stage furnaces. Factory default staging thresholds frequently trigger auxiliary heat alerts unless calibrated to the outdoor heat pump's cold-weather rating.",
+      "products": [
+        {
+          "slug": "ecobee-smart-thermostat-premium",
+          "name": "Ecobee Smart Thermostat Premium & Enhanced",
+          "modelSeries": "EB-STATE6-01 / EB-STATE6L-01 / Ecobee3 Lite",
+          "category": "Heat Pump & Smart Thermostat",
+          "diagnosticInterface": "Touchscreen Thresholds Menu + Beestat Telemetry",
+          "manualRef": "Ecobee Smart Thermostat Advanced Installation Manual",
+          "commonCodes": [
+            "AUX HEAT ALERT"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rheem",
+      "name": "Rheem",
+      "parentGroup": "Rheem Manufacturing Company",
+      "sisterBrands": [
+        "Ruud",
+        "Richmond",
+        "GE Water Heaters (Select Models)"
+      ],
+      "headquarters": "Atlanta, GA, USA",
+      "ledStyle": "Status LED Blink Sequence (1 to 8 Flashes Every 3 Seconds)",
+      "overview": "Rheem, Ruud, and Richmond atmospheric and power-vent gas water heaters use Honeywell/Resideo or Sit electronic gas control valves with a built-in diagnostic status light that blinks 1 to 8 times to pinpoint thermopile, sensor, or flammable vapor lockouts.",
+      "products": [
+        {
+          "slug": "rheem-performance-platinum-gas-water-heater",
+          "name": "Performance & Performance Plus Gas Water Heater",
+          "modelSeries": "XG40T06EC36U1 / XG50T06EC36U1 / Ruud Achiever",
+          "category": "Gas Water Heater",
+          "diagnosticInterface": "Electronic Gas Control Valve Status LED",
+          "manualRef": "Rheem / Ruud Residential Gas Water Heater Use & Care Manual",
+          "commonCodes": [
+            "4 FLASHES"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "enphase",
+      "name": "Enphase",
+      "parentGroup": "Enphase Energy, Inc.",
+      "sisterBrands": [
+        "Enphase IQ Series"
+      ],
+      "headquarters": "Fremont, CA, USA",
+      "ledStyle": "Microinverter Chassis Status LED + Enlighten App Array Telemetry",
+      "overview": "Enphase IQ7 and IQ8 series microinverters convert DC solar panel output to 240VAC grid power independently per module, reporting granular ground-resistance, grid-frequency, and DC voltage events via Power Line Communication (PLC) to the IQ Gateway.",
+      "products": [
+        {
+          "slug": "enphase-iq8-iq7-microinverters",
+          "name": "IQ8+ / IQ8M / IQ7+ Solar Microinverters",
+          "modelSeries": "IQ8PLUS-72-2-US / IQ8M-72-2-US / IQ7PLUS-72-2-US",
+          "category": "Solar Inverter",
+          "diagnosticInterface": "Enlighten App + IQ Gateway + Chassis LED",
+          "manualRef": "Enphase IQ7 / IQ8 Installation & Operation Manual",
+          "commonCodes": [
+            "DC RESISTANCE LOW"
+          ]
+        }
+      ]
+    }
+  ],
+  "symptoms": [
+    {
+      "slug": "furnace-blows-cold-air-then-shuts-off",
+      "title": "Furnace Ignites Briefly, Blows Cold Air, Then Shuts Off",
+      "systemType": "Gas Furnace",
+      "urgency": "Moderate",
+      "description": "Burners light for 2\u20138 minutes before cutting out while the blower fan keeps running\u2014classic sign of a high-limit overheat trip or airflow restriction.",
+      "relatedCodes": [
+        "CODE 33",
+        "3 FLASHES"
+      ]
+    },
+    {
+      "slug": "thermostat-screen-blank-or-no-power-to-r-wire",
+      "title": "Smart Thermostat Screen Blank or 'No Power to Rh/Rc Wire'",
+      "systemType": "Smart Thermostat / HVAC",
+      "urgency": "Low",
+      "description": "24VAC low-voltage control power is interrupted\u2014most often caused by a tripped AC condensate drain float switch, open furnace door switch, or blown 3A board fuse.",
+      "relatedCodes": [
+        "E74"
+      ]
+    },
+    {
+      "slug": "water-heater-pilot-wont-stay-lit",
+      "title": "Gas Water Heater Pilot Lights When Held, Goes Out When Released",
+      "systemType": "Gas Water Heater",
+      "urgency": "Moderate",
+      "description": "Pilot flame fails to generate enough DC millivolts (>300mV) across the thermopile to hold the internal gas valve magnet open.",
+      "relatedCodes": [
+        "4 FLASHES"
+      ]
+    },
+    {
+      "slug": "heat-pump-running-aux-heat-constantly",
+      "title": "Heat Pump Running Expensive Auxiliary / Emergency Heat Constantly",
+      "systemType": "Heat Pump",
+      "urgency": "Low (High Electric Bill)",
+      "description": "Backup electric resistance strips stay active during mild 25\u00b0F\u201340\u00b0F weather due to overly conservative thermostat lockout thresholds or an outdoor defrost sensor fault.",
+      "relatedCodes": [
+        "AUX HEAT ALERT"
+      ]
+    },
+    {
+      "slug": "single-solar-panel-producing-zero-watts",
+      "title": "One Solar Panel Producing 0W While Rest of Array Works Normally",
+      "systemType": "Solar Inverter",
+      "urgency": "High (Roof Electrical Lockout)",
+      "description": "Individual microinverter has latched a DC insulation resistance fault after rain or snowmelt.",
+      "relatedCodes": [
+        "DC RESISTANCE LOW"
+      ]
+    }
+  ]
+}
